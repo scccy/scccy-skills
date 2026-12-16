@@ -18,6 +18,15 @@ Check these four things:
 3. **Acceptance evidence:** What observable result would let someone say it worked? Include relevant failure or boundary cases. Don't invent targets, measurements, or rollout rules.
 4. **Dependencies and unresolved decisions:** Are there decisions that would change the outcome, scope, or acceptance? Record known dependencies and flag unknown ones. Missing implementation details alone do not block intake if they won't change acceptance.
 
+## Optional terminology pass
+
+Skip this pass when terminology does not change the outcome, scope, or acceptance. Use the installed local references directly; no additional skill installation, external plugin, or slash command is needed. Library paths below are relative to this SKILL.md.
+
+- **Unclear problem or missing expert vocabulary:** Read [Lauren Tan's original reframe](references/upstream/reframe/UPSTREAM.md). Apply its method to distinguish plausible meanings, explain the words that would change the work, and offer a one-sentence rewrite. For intake, normally keep only one to three useful terms and distinguish them by concrete behaviors or examples. If the user explicitly requests a deeper reframing pass, use the fuller comparison from the reference. Verify any external examples before citing them; if sources are unavailable, don't invent links or block intake on research.
+- **Ambiguous or conflicting team vocabulary:** Read [Matt Pocock's original domain-modeling](references/upstream/domain-modeling/UPSTREAM.md). Compare the meanings against the relevant glossary or evidence available in the authorized context, and use a boundary case to distinguish them. If needed, draft a glossary definition or a short decision note in the response, but do not create or edit a glossary, decision record, code, or ticket. The upstream templates are local references, not instructions to write files.
+
+Keep terminology suggestions distinct from confirmed requirements. If choosing a meaning would materially change the work, still return NEEDS_CLARIFICATION with one decision-changing question, or suggest a small investigation if evidence is missing. If readiness is unaffected, draft the Epic and treat any wording improvement as optional. This skill's input, no-write, and output boundaries take precedence over the vendored methods.
+
 ## 2. Choose one path
 
 ### READY → draft an Epic

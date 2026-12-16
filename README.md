@@ -10,7 +10,7 @@ Reusable agent skills for turning ideas into work that can be checked. The first
 
 ## Install in Codex
 
-**This skill is standalone.** It does not load, install, or invoke either upstream skill set. No plugin, Jira connection, or other skill is required to turn text into a draft.
+**This skill is standalone.** It reads the two bundled upstream references when the intake needs them. There is no separate upstream installation. No plugin, Jira connection, or other skill is required to turn text into a draft.
 
 ### One command from a terminal
 
@@ -42,9 +42,9 @@ Expect one question rather than an Epic draft for this example.
 
 Epic → Story and Story → Task planning are not included yet. Examples are fictional. This repository contains no company-specific Jira configuration.
 
-## Inspiration
+## Bundled upstream methods
 
 - [Matt Pocock's agent skills](https://github.com/mattpocock/skills): clarify the decisions that affect the work.
 - [Lauren Tan's pstack](https://github.com/cursor/plugins/blob/main/pstack/README.md): make acceptance observable and evidence-based.
 
-This implementation is written independently; it does not bundle either upstream.
+The original files and MIT notices are in [the bundled references](.agents/skills/jira-idea-intake/references/upstream/PROVENANCE.md). These references travel with the intake skill, but are not separately discovered or installed as skills. The intake uses their methods without granting permission to edit a workspace or write to Jira.
