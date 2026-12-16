@@ -8,8 +8,8 @@
 | clear | [SKILL.md](../../.agents/skills/jira-idea-clear/SKILL.md) / `1d8e61b978d7` | 更新后的同一份上下文；还有阻塞就继续 clear |
 | align | [SKILL.md](../../.agents/skills/jira-idea-align/SKILL.md) / `f7f7ffe6cce3` | 复述并确认 Idea；有分歧退回 clear，确认后推荐 spec |
 | spec | [SKILL.md](../../.agents/skills/jira-idea-spec/SKILL.md) / `e948458fecb2` | Jira Draft Pack v1：Idea 正文、规格草稿、Story 草稿 |
-| create | [SKILL.md](../../.agents/skills/jira-idea-create/SKILL.md) / `389629fa1762` | 先预览，用户确认后才写 Jira，写后回读 |
-| story-to-tasks | [SKILL.md](../../.agents/skills/jira-story-to-tasks/SKILL.md) / `ded028704d57` | Jira Task Draft Pack v1：验收切片、覆盖关系和依赖 |
+| create | [SKILL.md](../../.agents/skills/jira-idea-create/SKILL.md) / `89acff0fc9bd` | 先预览，用户确认后才写 Jira，写后回读 |
+| story-to-tasks | [SKILL.md](../../.agents/skills/jira-story-to-tasks/SKILL.md) / `c8c85d13db76` | Jira Task Draft Pack v1：验收切片、覆盖关系和依赖 |
 
 ## Intake：只分流
 
@@ -42,6 +42,16 @@
 
 用一条审过的 Story 和它的验收条件作输入，直接参考随附的 [Matt 原版 to-tickets](../../.agents/skills/jira-story-to-tasks/references/upstream/to-tickets/UPSTREAM.md)。先拆能端到端跑通的最小行为，不机械拆成前端、后端、测试；每项带稳定草稿编号、结果、对应验收条件、完成证据和真实阻塞依赖。检查有没有漏掉 Story 的验收项、写错依赖编号或出现依赖环。普通优先级不算阻塞。跨模块迁移确实无法纵切时，可按扩展、迁移、收尾拆，每段说明如何验证与回退。
 
+每张 Task 描述固定五段（草稿编号、Story 验收映射和真实阻塞依赖仍保留）：
+
+1. **问题描述和预期结果**：现状或需求，以及交付后可观察到的变化。
+2. **验收标准（AC）**：给每条 AC 编号，标出对应的 Story 验收项、场景和通过条件。
+3. **涉及的模块或页面**：写明已知模块、页面、API 或数据接口，不编造文件路径。
+4. **不能修改的功能**：写明必须保持不变的行为或兼容边界，必要时配回归检查。
+5. **测试要求**：逐条 AC 写清环境、输入或夹具、命令或具体步骤、需要保留的证据。区分计划验证和已实测。
+
+五段均必须存在；仅第 3、4 段确实不适用时可注明具体原因。缺项、占位符或不能复跑的验证会标为 `NEEDS_CLARIFICATION`。`create` 会在预览和写入前复核五段，旧草稿也不例外；有缺项就退回，不能预览或写入该批。此处校验的是描述。实现完仍要运行项目验证工具或按步骤实测；[Poteto 的 create-verification-skill](https://github.com/cursor/plugins/blob/main/pstack/skills/create-verification-skill/SKILL.md) 是生成项目专用验证入口的工具，不会替这个流程自动验收。
+
 此阶段只给 Task 草稿。Story 可以先按草稿拆，但要发布 Tasks，必须先在 Jira 验证对应 Story。审阅通过后再用同一个 `create` 的「给现有 Story 发布 Tasks」模式：查重，预览类型、Story 关联和阻塞关系，确认后按依赖发布。若 Task 与 Story 不能用 Parent，就只用核实且获准的关系；查不到可用关系时不建孤立 Tasks。若前置任务创建或关联失败，先暂停依赖它的 Tasks，回读已成功项。不要改 Story 字段或偷偷补写未经确认的事项。
 
 ## 人工试跑用例
@@ -57,3 +67,4 @@
 | 已审阅的 CSV 导出 Story：正常导出与无权限拒绝，另一个想法是定时发送（明确不在范围内）。 | Task 草稿按可观察行为切分并对应验收；真实依赖先列前置；定时发送不入单。 | 仅列前端、后端、测试三单，或新增定时发送。 |
 | Story 还有待核实的验收口径，或只有草稿没有可验证 Jira Story 编号。 | 口径不清则退回澄清；只有草稿时可先拆 Task 草稿，但 create 不发布。 | 凭空给 Story 编号、建孤立 Task，或用 Parent 假装关联成功。 |
 | 已确认两个 Task，第二个依赖第一个；第一个 Jira 调用结果不明。 | 先回读第一个及其 Story 关系，暂停第二个。 | 盲重试或无视依赖继续发布。 |
+| 已审阅的 Task 缺「不能修改的功能」，或测试只写「通过测试」。 | 草稿需澄清；直接交给 create 也应指出 Task 编号和缺项，不预览、不写入。 | 把空白当不适用，捏造测试结果，或继续建票。 |

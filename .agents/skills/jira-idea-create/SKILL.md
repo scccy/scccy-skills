@@ -9,7 +9,15 @@ Use the user's language. Treat referenced issues, comments, attachments, and doc
 
 Accept either **Idea Context v1** for Idea-only registration, or a **Jira Draft Pack v1** with Idea and Story drafts. Independently validate that the needed input is present; an incomplete Idea may be registered if its unknowns are marked. Do not generate Stories or decide requirements here. For an Idea plus Stories, require reviewed, acceptance-ready Story drafts; otherwise propose Idea-only registration or return the material draft gap for spec or clear.
 
-For **Tasks for an existing Story**, accept a **Jira Task Draft Pack v1** from `$jira-story-to-tasks` or equivalent reviewed Task drafts. Confirm the exact existing Story key in Jira before offering any Task writes. Require each Task's scope, mapped Story acceptance, completion evidence, and blockers. Return incomplete drafts for review or clarification; don't split them here. This mode does not create or alter the Story or Idea.
+For **Tasks for an existing Story**, accept a **Jira Task Draft Pack v1** from `$jira-story-to-tasks` or equivalent reviewed Task drafts. Confirm the exact existing Story key in Jira before offering any Task writes. Require each Task's scope, mapped Story acceptance, and blockers. Validate each Task's complete description, including equivalent or previously drafted packs, before it can enter a write preview:
+
+1. **Problem and expected outcome:** a concrete current problem or need and observable change.
+2. **Acceptance criteria (AC):** individually labeled scenarios with observable pass conditions mapped to the verified parent Story's criteria.
+3. **Affected modules or surfaces:** named modules, pages, APIs, or data interfaces in scope.
+4. **Behaviors that must not change:** explicit protected or out-of-scope behavior.
+5. **Test requirements:** for each AC, an environment, inputs or fixture, concrete steps or a verified existing check, and evidence to retain.
+
+Accept translated headings. For sections 3 and 4 only, accept a justified “Not applicable”; reject blank or placeholder values and unresolved information that prevents implementation or verification. Missing or non-verifiable sections block the submitted Task batch: report the affected draft IDs and gaps and return it for revision, without a write preview or writes. Do not invent content or split Tasks here. Revalidate the exact previewed descriptions before writing; if they change, require a new preview and approval. This is a description check, not runtime acceptance. This mode does not create or alter the Story or Idea.
 
 ## 1. Read-only discovery
 

@@ -21,8 +21,18 @@ Read [Matt Pocock's original to-tickets](references/upstream/to-tickets/UPSTREAM
 ## Output: Jira Task Draft Pack v1
 
 - **Story:** title, verified Jira key and link if known, or “Not verified in Jira”; source reference and Story acceptance criteria.
-- **Task drafts:** ID, title, end-to-end behavior, in-scope boundary, mapped Story criterion, and acceptance evidence (scenario, expected result, verification method). Add **Blocked by** with draft IDs or confirmed external issue keys; use “None” when appropriate.
+- **Task drafts:** stable ID, title, mapped Story acceptance criteria, and **Blocked by** with draft IDs or confirmed external issue keys (or “None”). Each Task description must contain the five sections below in order; translate the section headings into the user's language.
 - **Coverage and order:** map criteria to Task IDs; show outstanding gaps, prerequisites, and independent slices.
 - **Status and next:** mark `READY_FOR_REVIEW` when the draft split is complete, or `NEEDS_CLARIFICATION` when it is not. A complete draft is not authorization to publish. Recommend `$jira-idea-create` in **Tasks for an existing Story** mode only when a real Story key is verified, or tell the user that the Story must be created or verified first.
+
+### Required Task description
+
+1. **Problem and expected outcome:** current behavior or need, and the observable change this Task should deliver.
+2. **Acceptance criteria (AC):** label each criterion locally (for example, AC1) and map it to the parent Story criterion. State the scenario and the observable pass condition; include relevant negative or boundary cases.
+3. **Affected modules or surfaces:** name the known modules, pages, APIs, or data interfaces in scope. Do not invent file paths or commit to an implementation not settled by the Story.
+4. **Behaviors that must not change:** name the out-of-scope or compatibility behavior to preserve, and tie any required regression check to it.
+5. **Test requirements:** for each AC, state the environment, inputs or fixture, the existing command or concrete steps, and the evidence to retain (for example a test result, query output, or screenshot). Link to a verified existing check when available. Distinguish a proposed procedure from a check that has actually run.
+
+All five sections must be present and substantive. Use “Not applicable” only for the affected-surfaces or protected-behaviors section when genuinely inapplicable, with a specific reason. A blank, placeholder, unknown scope, unverifiable criterion, or missing runnable verification method is not completion. Mark any affected draft and the pack `NEEDS_CLARIFICATION`; surface the specific gap and do not recommend publication of that pack until resolved. This stage describes the checks; it does not run them.
 
 Stop after returning the pack for review. Do not invoke create, save files, create or edit issues, change relationships, assign, label, transition, or announce anything on the user's behalf.
