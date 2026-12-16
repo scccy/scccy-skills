@@ -20,6 +20,6 @@ If the answer requires evidence rather than an opinion, give one investigation p
 Return an updated **Idea Context v1** with these fields: Idea, Problem and outcome, Scope, Terminology and decisions, Evidence, Blockers, Status, and Recommended next skill. Retain confirmed answers and use “None” only when there are no scope, outcome, or acceptance blockers.
 
 - With blockers, keep `NEEDS_CLARIFICATION` and recommend continuing `$jira-idea-clear`.
-- Without blockers, set `READY_FOR_SPEC` and recommend `$jira-idea-spec`; don't write the spec here.
+- Without blockers, set `READY_FOR_ALIGNMENT` and recommend `$jira-idea-align` to restate and confirm the Idea before spec; don't write the spec here.
 
 Do not write to Jira or the workspace, silently confirm suggestions on the user's behalf, run the next skill, or claim the context has been saved.

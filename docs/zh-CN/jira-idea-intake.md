@@ -5,8 +5,9 @@
 | 阶段 | 英文文件 / 对照 Git blob | 输出 |
 | --- | --- | --- |
 | intake | [SKILL.md](../../.agents/skills/jira-idea-intake/SKILL.md) / `fd7662963dac` | Idea Context v1，推荐 clear 或直接 spec |
-| clear | [SKILL.md](../../.agents/skills/jira-idea-clear/SKILL.md) / `e043ca789d32` | 更新后的同一份上下文；还有阻塞就继续 clear |
-| spec | [SKILL.md](../../.agents/skills/jira-idea-spec/SKILL.md) / `d0f3126c2345` | Jira Draft Pack v1：Idea 正文、规格草稿、Story 草稿 |
+| clear | [SKILL.md](../../.agents/skills/jira-idea-clear/SKILL.md) / `3b11bfa11482` | 更新后的同一份上下文；还有阻塞就继续 clear |
+| align | [SKILL.md](../../.agents/skills/jira-idea-align/SKILL.md) / `224434a654f6` | 复述并确认 Idea；有分歧退回 clear，确认后推荐 spec |
+| spec | [SKILL.md](../../.agents/skills/jira-idea-spec/SKILL.md) / `27fec1779126` | Jira Draft Pack v1：Idea 正文、规格草稿、Story 草稿 |
 | create | [SKILL.md](../../.agents/skills/jira-idea-create/SKILL.md) / `e3cc3095a494` | 先预览，用户确认后才写 Jira，写后回读 |
 | story-to-tasks | [SKILL.md](../../.agents/skills/jira-story-to-tasks/SKILL.md) / `cf9e7d150143` | Jira Task Draft Pack v1：验收切片、覆盖关系和依赖 |
 
@@ -20,11 +21,15 @@
 
 ## Clear：只解决影响结果的未知点
 
-读取上下文，用随附的 [Matt 原版 grilling](../../.agents/skills/jira-idea-clear/references/upstream/grilling/UPSTREAM.md) 判断先解决哪一个决策。已有答案先读；一次只问一个会改变范围、结果或验收的问题。如果要靠实测，就提出一个调查：查什么、什么结果能区分选项、能解锁哪个决定。没有证据或用户确认，不把假设当成答案。把新答案补回同一份上下文；无关键阻塞才推荐 spec。
+读取上下文，用随附的 [Matt 原版 grilling](../../.agents/skills/jira-idea-clear/references/upstream/grilling/UPSTREAM.md) 判断先解决哪一个决策。已有答案先读；一次只问一个会改变范围、结果或验收的问题。如果要靠实测，就提出一个调查：查什么、什么结果能区分选项、能解锁哪个决定。没有证据或用户确认，不把假设当成答案。把新答案补回同一份上下文；无关键阻塞就标 `READY_FOR_ALIGNMENT`，推荐 align。
+
+## Align：对齐后再写规格
+
+用自己的话复述目标、范围内外和验收证据。只在必要时调用随包附带的八个原版方法；确认一致后推荐 spec，有新的关键分歧回 clear。见[独立审计版](jira-idea-align.md)。
 
 ## Spec：把已知结论写成可审阅草稿
 
-重新检查上下文是否就绪，而不是只信状态标签；有实质缺口就退回 clear。直接参考随附的 [Matt 原版 to-spec](../../.agents/skills/jira-idea-spec/references/upstream/to-spec/UPSTREAM.md) 整理事实，并定义可观察的验证方式；不执行原版中的发单或加标签。输出原上下文、Idea 正文、spec 和 Story 草稿。每条 Story 有独立可演示结果、范围、验收证据和依赖；不拆 Tasks，也不凭「史诗」这个名称推断它一定是 Jira 事项类型。草稿就绪不等于发布授权。
+重新检查上下文是否就绪，而不是只信状态标签；标了待对齐就先走 align，有实质缺口则退回 clear。直接参考随附的 [Matt 原版 to-spec](../../.agents/skills/jira-idea-spec/references/upstream/to-spec/UPSTREAM.md) 整理事实，并定义可观察的验证方式；不执行原版中的发单或加标签。输出原上下文、Idea 正文、spec 和 Story 草稿。每条 Story 有独立可演示结果、范围、验收证据和依赖；不拆 Tasks，也不凭「史诗」这个名称推断它一定是 Jira 事项类型。草稿就绪不等于发布授权。
 
 ## Create：先预览、确认，再执行
 
