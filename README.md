@@ -1,6 +1,6 @@
 # scccy-skills
 
-[中文审计版：Jira Idea 到 Tasks](docs/zh-CN/jira-idea-intake.md)（供人工审阅，不参与安装）
+[中文审计版：Jira Idea 到 Tasks](docs/zh-CN/jira-workflow-audit.md)（供人工审阅，不参与安装）
 
 Six independent Codex skills for moving from a rough Idea to reviewed Jira work. Install the whole workflow or pick just the stages you use.
 
@@ -17,7 +17,7 @@ Six independent Codex skills for moving from a rough Idea to reviewed Jira work.
 
 Already clear Ideas can still go from intake straight to spec; call align explicitly if they need review. Only create writes to Jira. All six are explicit-only in Codex: invoke them as `$skill-name` (for example, `$jira-idea-intake`). Codex doesn't load them implicitly, and no stage runs its successor automatically. Copy the Markdown handoff between sessions; no separate service stores it. An incomplete Idea may go straight to create for **Idea-only registration**, without Stories. Only create needs Jira access for discovery and publication; it requires approval of the proposed write batch. You can split a Story draft before Jira publication, but publishing its Tasks requires a verified existing Story and a supported relationship. Reuse **create** in **Tasks for an existing Story** mode after reviewing the Task drafts; this isn't an additional skill.
 
-Each Task description has five required sections: problem and expected outcome, acceptance criteria, affected surfaces, behaviors that must not change, and test requirements with reproducible steps and evidence. The draft skill produces them and create checks them again before offering a write preview. This checks the Task description; it does not execute the acceptance tests. See the [中文审计版](docs/zh-CN/jira-idea-intake.md#story-to-tasks拆出能独立验收的小块).
+Each Task description has five required sections: problem and expected outcome, acceptance criteria, affected surfaces, behaviors that must not change, and test requirements with reproducible steps and evidence. The draft skill produces them and create checks them again before offering a write preview. This checks the Task description; it does not execute the acceptance tests. See the [中文审计版](docs/zh-CN/jira-workflow-audit.md#story-to-tasks拆出能独立验收的小块).
 
 ## Install in Codex
 
