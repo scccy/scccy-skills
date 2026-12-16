@@ -1,5 +1,7 @@
 # scccy-skills
 
+[中文审计版：Jira Idea 分流](docs/zh-CN/jira-idea-intake.md)（仅供人工审阅，不参与安装）
+
 Reusable agent skills for turning ideas into work that can be checked. The first release is draft-only: it doesn't write to Jira.
 
 | Skill | Input | Output |
