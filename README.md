@@ -6,13 +6,35 @@ Reusable agent skills for turning ideas into work that can be checked. The first
 | --- | --- | --- |
 | [jira-idea-intake](.agents/skills/jira-idea-intake/SKILL.md) | A Jira Idea or a rough request | An Epic draft with acceptance evidence, or one clarification question |
 
-## Try it in Codex
+## Install in Codex
 
-Clone or open this repository as a Codex workspace. The skill lives under [the repository skill directory](https://learn.chatgpt.com/docs/build-skills), `.agents/skills/`. Invoke it explicitly, for example:
+**This skill is standalone.** It does not load, install, or invoke either upstream skill set. No plugin, Jira connection, or other skill is required to turn text into a draft.
 
-> $jira-idea-intake Triage this Idea: “Make monthly reports easier to use.”
+### One command from a terminal
 
-To use it in another workspace, copy the single `jira-idea-intake` directory into that workspace's `.agents/skills/`. Updating a copied directory is separate from pulling new commits into a clone of this repository.
+Run this from the project where you want to use the skill (requires Node.js/npm):
+
+```sh
+npx --yes skills add https://github.com/scccy/scccy-skills --skill jira-idea-intake --agent codex --yes
+```
+
+The [Skills CLI](https://github.com/vercel-labs/skills) installs only `jira-idea-intake` for Codex in the current project. It doesn't install the upstream projects linked below.
+
+### From inside Codex instead
+
+If your Codex client has the built-in [Skill Installer](https://github.com/openai/skills/tree/main/skills/.system/skill-installer), paste:
+
+```text
+$skill-installer Install only https://github.com/scccy/scccy-skills/tree/main/.agents/skills/jira-idea-intake
+```
+
+### Try it
+
+```text
+$jira-idea-intake Triage this Idea: "Make monthly reports easier to use."
+```
+
+Expect one question rather than an Epic draft for this example.
 
 ## Scope
 
