@@ -1,6 +1,6 @@
 ---
 name: jira-story-to-tasks
-description: Split one reviewed Story into small independently verifiable Task drafts with acceptance coverage and genuine blocking dependencies. Use after a Story draft is ready or a Jira Story is identified. Draft only; never write to Jira.
+description: "把一条已审阅的 Story 拆成可独立验证的 Task 草稿，写清覆盖的验收条件和真实阻塞依赖。适用于已有 Story 草稿或已明确对应的 Jira Story；只起草，不写入 Jira。"
 ---
 
 # Jira Story to Tasks

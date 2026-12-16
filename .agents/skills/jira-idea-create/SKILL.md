@@ -1,6 +1,6 @@
 ---
 name: jira-idea-create
-description: Preview and, only after explicit approval, publish Jira Ideas, reviewed Stories, or reviewed Tasks for an existing Story. Use with an Idea Context, Jira Draft Pack, or Jira Task Draft Pack. Does not invent requirements or work items.
+description: "预览 Jira 写入方案并等待明确批准，再登记 Idea、发布已审阅的 Story，或为已有 Story 发布已审阅的 Task。适用于 Idea 上下文、规格草稿包或 Task 草稿包；不编造需求或工作项。"
 ---
 
 # Jira Idea Create

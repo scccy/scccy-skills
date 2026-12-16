@@ -1,6 +1,6 @@
 ---
 name: jira-idea-spec
-description: Turn a ready Idea Context into a reviewable draft specification and independently testable Jira Story drafts. Use after intake or confirmed alignment. Never publish or write to Jira.
+description: "把就绪的 Idea 上下文整理成可审阅的规格说明和可独立验收的 Jira Story 草稿。适用于 intake 判定就绪或 align 确认一致之后；只起草，不发布或写入 Jira。"
 ---
 
 # Jira Idea Spec

@@ -4,12 +4,12 @@
 
 | 阶段 | 英文文件 / 对照 Git blob | 输出 |
 | --- | --- | --- |
-| intake | [SKILL.md](../../.agents/skills/jira-idea-intake/SKILL.md) / `fd7662963dac` | Idea Context v1，推荐 clear 或直接 spec |
-| clear | [SKILL.md](../../.agents/skills/jira-idea-clear/SKILL.md) / `3b11bfa11482` | 更新后的同一份上下文；还有阻塞就继续 clear |
-| align | [SKILL.md](../../.agents/skills/jira-idea-align/SKILL.md) / `224434a654f6` | 复述并确认 Idea；有分歧退回 clear，确认后推荐 spec |
-| spec | [SKILL.md](../../.agents/skills/jira-idea-spec/SKILL.md) / `27fec1779126` | Jira Draft Pack v1：Idea 正文、规格草稿、Story 草稿 |
-| create | [SKILL.md](../../.agents/skills/jira-idea-create/SKILL.md) / `e3cc3095a494` | 先预览，用户确认后才写 Jira，写后回读 |
-| story-to-tasks | [SKILL.md](../../.agents/skills/jira-story-to-tasks/SKILL.md) / `cf9e7d150143` | Jira Task Draft Pack v1：验收切片、覆盖关系和依赖 |
+| intake | [SKILL.md](../../.agents/skills/jira-idea-intake/SKILL.md) / `501fba2b26cb` | Idea Context v1，推荐 clear 或直接 spec |
+| clear | [SKILL.md](../../.agents/skills/jira-idea-clear/SKILL.md) / `1d8e61b978d7` | 更新后的同一份上下文；还有阻塞就继续 clear |
+| align | [SKILL.md](../../.agents/skills/jira-idea-align/SKILL.md) / `f7f7ffe6cce3` | 复述并确认 Idea；有分歧退回 clear，确认后推荐 spec |
+| spec | [SKILL.md](../../.agents/skills/jira-idea-spec/SKILL.md) / `e948458fecb2` | Jira Draft Pack v1：Idea 正文、规格草稿、Story 草稿 |
+| create | [SKILL.md](../../.agents/skills/jira-idea-create/SKILL.md) / `389629fa1762` | 先预览，用户确认后才写 Jira，写后回读 |
+| story-to-tasks | [SKILL.md](../../.agents/skills/jira-story-to-tasks/SKILL.md) / `ded028704d57` | Jira Task Draft Pack v1：验收切片、覆盖关系和依赖 |
 
 ## Intake：只分流
 

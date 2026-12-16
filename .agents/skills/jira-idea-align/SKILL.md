@@ -1,6 +1,6 @@
 ---
 name: jira-idea-align
-description: Align a clarified Jira Idea with the user or reviewers before writing its spec. Restate the outcome, scope, non-goals, and acceptance evidence; use bundled Poteto methods selectively, record disagreements, and pass only confirmed alignment to jira-idea-spec. Read-only.
+description: "在起草规格前与用户或审阅者对齐已澄清的 Jira Idea。复述目标、范围、非目标和验收证据，按需参考随附的 Poteto 原版方法，记录分歧。确认一致后推荐 jira-idea-spec；只读。"
 ---
 
 # Jira Idea Align

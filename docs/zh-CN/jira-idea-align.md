@@ -1,6 +1,6 @@
 # Jira Idea Align 中文审计版
 
-运行以 [英文 SKILL.md](../../.agents/skills/jira-idea-align/SKILL.md) 为准。对照 Git blob `224434a654f6`。这份文档仅供人工审计，不参与安装。
+运行以 [英文 SKILL.md](../../.agents/skills/jira-idea-align/SKILL.md) 为准。对照 Git blob `f7f7ffe6cce3`。这份文档仅供人工审计，不参与安装。
 
 ## 为什么在 clear 和 spec 之间对齐
 

@@ -1,6 +1,6 @@
 ---
 name: jira-idea-intake
-description: Capture an Idea context and recommend either jira-idea-clear for unresolved decisions or jira-idea-spec when the Idea is ready. Use on first intake or re-triage. Read-only and no automatic handoff.
+description: "收集 Jira Idea 的背景、目标、范围和验收证据。有关键未知就推荐 jira-idea-clear，信息充分就推荐 jira-idea-spec。适用于初次登记前的分析或重新分流；只整理，不写入 Jira，也不自动执行下一步。"
 ---
 
 # Jira Idea Intake

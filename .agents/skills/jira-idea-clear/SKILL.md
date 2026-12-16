@@ -1,6 +1,6 @@
 ---
 name: jira-idea-clear
-description: Resolve decision-changing gaps in an Idea with one focused question or a small investigation. Use after jira-idea-intake recommends clarification, or with an existing incomplete Idea. No Jira writes.
+description: "用一个关键问题或一项小调查，澄清会改变 Idea 范围、目标或验收的未知点。适用于 intake 建议澄清或已有不完整的 Idea；消除阻塞后推荐 jira-idea-align，不写入 Jira。"
 ---
 
 # Jira Idea Clear
