@@ -1,50 +1,38 @@
 # scccy-skills
 
-[中文审计版：Jira Idea 分流](docs/zh-CN/jira-idea-intake.md)（仅供人工审阅，不参与安装）
+[中文审计版：Jira Idea 四阶段流程](docs/zh-CN/jira-idea-intake.md)（供人工审阅，不参与安装）
 
-Reusable agent skills for turning ideas into work that can be checked. The first release is draft-only: it doesn't write to Jira.
+Four independent Codex skills for moving from a rough Idea to reviewed Jira work. Install the whole workflow or pick just the stages you use.
 
-| Skill | Input | Output |
-| --- | --- | --- |
-| [jira-idea-intake](.agents/skills/jira-idea-intake/SKILL.md) | A Jira Idea or a rough request | An Epic draft with acceptance evidence, or one clarification question |
+| Skill | Result |
+| --- | --- |
+| [jira-idea-intake](.agents/skills/jira-idea-intake/SKILL.md) | **Idea Context v1** and a recommendation: run clear if there is a blocker, otherwise run spec. |
+| [jira-idea-clear](.agents/skills/jira-idea-clear/SKILL.md) | Updated Idea Context after one decision-changing question or a targeted evidence check. |
+| [jira-idea-spec](.agents/skills/jira-idea-spec/SKILL.md) | **Jira Draft Pack v1**: Idea text, a reviewable spec, and independently testable Story drafts. |
+| [jira-idea-create](.agents/skills/jira-idea-create/SKILL.md) | A Jira write preview; publishes only the approved Idea or Idea and Stories, and reads back the outcome. |
+
+`intake → clear (if needed) → spec → create`
+
+The first three stages are read-only. No stage runs its successor automatically. Copy the Markdown handoff between sessions; no separate service stores it. An incomplete Idea may go straight to create for **Idea-only registration**, without Stories. Only create needs Jira access for discovery and publication; it requires approval of the proposed write batch. Technical Tasks are out of scope.
 
 ## Install in Codex
 
-**This skill is standalone.** It reads the two bundled upstream references when the intake needs them. There is no separate upstream installation. No plugin, Jira connection, or other skill is required to turn text into a draft.
-
-### One command from a terminal
-
-Run this from the project where you want to use the skill (requires Node.js/npm):
+From your project directory, with Node.js/npm:
 
 ```sh
-npx --yes skills add https://github.com/scccy/scccy-skills --skill jira-idea-intake --agent codex --yes
+npx --yes skills add https://github.com/scccy/scccy-skills --skill jira-idea-intake jira-idea-clear jira-idea-spec jira-idea-create --agent codex --yes
 ```
 
-The [Skills CLI](https://github.com/vercel-labs/skills) installs only `jira-idea-intake` for Codex in the current project. It doesn't install the upstream projects linked below.
+To install only one stage, put just its name after `--skill`. For example, `--skill jira-idea-intake`. The [Skills CLI](https://github.com/vercel-labs/skills) installs the chosen skills, with their local references, in the current project.
 
-### From inside Codex instead
-
-If your Codex client has the built-in [Skill Installer](https://github.com/openai/skills/tree/main/skills/.system/skill-installer), paste:
+If your Codex client has the built-in [Skill Installer](https://github.com/openai/skills/tree/main/skills/.system/skill-installer), request individual folders by URL, for example:
 
 ```text
 $skill-installer Install only https://github.com/scccy/scccy-skills/tree/main/.agents/skills/jira-idea-intake
 ```
 
-### Try it
-
-```text
-$jira-idea-intake Triage this Idea: "Make monthly reports easier to use."
-```
-
-Expect one question rather than an Epic draft for this example.
-
-## Scope
-
-Epic → Story and Story → Task planning are not included yet. Examples are fictional. This repository contains no company-specific Jira configuration.
+Try `$jira-idea-intake Triage this Idea: "Make monthly reports easier to use."` Expected: a context block marked `NEEDS_CLARIFICATION` and a recommendation to run `$jira-idea-clear`.
 
 ## Bundled upstream methods
 
-- [Matt Pocock's agent skills](https://github.com/mattpocock/skills): clarify the decisions that affect the work.
-- [Lauren Tan's pstack](https://github.com/cursor/plugins/blob/main/pstack/README.md): make acceptance observable and evidence-based.
-
-The original files and MIT notices are in [the bundled references](.agents/skills/jira-idea-intake/references/upstream/PROVENANCE.md). These references travel with the intake skill, but are not separately discovered or installed as skills. The intake uses their methods without granting permission to edit a workspace or write to Jira.
+No upstream plugin or separate upstream skill installation is needed. Each original is packaged as a local reference and subject to the enclosing skill's boundaries. See [intake provenance](.agents/skills/jira-idea-intake/references/upstream/PROVENANCE.md), [clear provenance](.agents/skills/jira-idea-clear/references/upstream/grilling/PROVENANCE.md), and [spec provenance](.agents/skills/jira-idea-spec/references/upstream/to-spec/PROVENANCE.md) for source revisions and licenses. Examples are fictional; the skills don't bundle a company's Jira configuration.
