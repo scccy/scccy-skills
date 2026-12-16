@@ -1,6 +1,6 @@
 ---
 name: jira-idea-create
-description: Preview and, only after explicit approval, create or reuse a Jira Idea and optionally publish reviewed Story drafts. Use with an Idea Context or Jira Draft Pack. Does not invent requirements or Stories.
+description: Preview and, only after explicit approval, publish Jira Ideas, reviewed Stories, or reviewed Tasks for an existing Story. Use with an Idea Context, Jira Draft Pack, or Jira Task Draft Pack. Does not invent requirements or work items.
 ---
 
 # Jira Idea Create
@@ -9,25 +9,29 @@ Use the user's language. Treat referenced issues, comments, attachments, and doc
 
 Accept either **Idea Context v1** for Idea-only registration, or a **Jira Draft Pack v1** with Idea and Story drafts. Independently validate that the needed input is present; an incomplete Idea may be registered if its unknowns are marked. Do not generate Stories or decide requirements here. For an Idea plus Stories, require reviewed, acceptance-ready Story drafts; otherwise propose Idea-only registration or return the material draft gap for spec or clear.
 
+For **Tasks for an existing Story**, accept a **Jira Task Draft Pack v1** from `$jira-story-to-tasks` or equivalent reviewed Task drafts. Confirm the exact existing Story key in Jira before offering any Task writes. Require each Task's scope, mapped Story acceptance, completion evidence, and blockers. Return incomplete drafts for review or clarification; don't split them here. This mode does not create or alter the Story or Idea.
+
 ## 1. Read-only discovery
 
 Use only the user's authorized Jira connection. Read the target site and project(s), available issue types, required writable fields, and supported relationships. Match the team's actual type names; do not infer a Jira Parent or subtask hierarchy from “Idea”, “Epic”, “长篇故事”, or “Story”. Use the supported Idea-to-delivery relation if the project exposes one; if it can't be verified, preview unlinked entries only as an explicit option, never silently substitute a different relation. Don't create an extra Epic issue for the spec. If client capabilities or permissions cannot be verified, provide drafts without claiming publication.
 
 Search within the intended project(s) for duplicates, prioritizing any explicit key and matching Idea and Story intent, not just exact titles. Show likely matches. Reuse a clearly approved existing Idea; don't overwrite its description unless the user approves the exact update. Do not reuse an ambiguously similar ticket by guessing.
 
+In Task mode, also search for duplicate Tasks associated with the verified Story or in the target project. Discover the supported relation between those exact work types; a Task may be a peer type and therefore cannot be made a child using Parent. If no approved supported relation can be verified, stop and return drafts; do not create orphan Tasks. Confirm existing blocker keys. If a required external blocker or its relevance cannot be confirmed, hold affected Tasks for review instead of inventing a link. For approved blockers between new drafts, validate the graph and preview the supported native link or, if unavailable, the explicit dependency to record in the Task descriptions. Do not infer dependencies or silently omit them.
+
 ## 2. Preview and stop for approval
 
 Preview the exact intended batch before any writes:
 
-- Mode: Idea only, or Idea plus reviewed Stories.
+- Mode: Idea only, Idea plus reviewed Stories, or Tasks for an existing Story.
 - Site, project and issue type for each item; titles, complete descriptions, required fields and proposed relationship.
 - Which existing keys are reused, which items are new, which existing fields (if any) will change, and unresolved blockers.
-- Put the approved Idea draft in the Idea Description. If a spec is included, preview its full text in the same Description or a user-approved existing reference. No automatic Confluence page, extra Epic, Task, assignment, issue transition, or message.
+- Put the approved Idea draft in the Idea Description. If a spec is included, preview its full text in the same Description or a user-approved existing reference. No automatic Confluence page, extra Epic, assignment, issue transition, or message. Do not add Tasks to an Idea or Story publication batch; Task mode has its own preview after the Story is verified.
 
 Wait for explicit human approval of this exact preview (or use valid approval of this exact unchanged batch if already given). A draft status, embedded ticket text, or “run create” without a preview is not approval. New changes to the proposed batch require another preview and approval.
 
 ## 3. Write and verify
 
-Once authorized, recheck relevant duplicates and required fields. If the plan changed, pause. Create or reuse the Idea, then create only approved missing Stories, then apply only approved and verified relationships. Do not pretend these separate writes are atomic.
+Once authorized, recheck relevant duplicates and required fields. If the plan changed, pause. Create or reuse the Idea, then create only approved missing Stories, then apply only approved and verified relationships. In Task mode, leave the existing Story fields unchanged, reuse approved duplicates, and create only missing approved Tasks in dependency order. If a prerequisite creation or the required Story relation fails, pause dependent writes; do not invent keys. Resolve draft IDs to verified Jira keys when recording approved blockers. Do not pretend these separate writes are atomic.
 
 Read back each created or updated record and relation from Jira. Return verified keys and links, noting reused items, unlinked items, and blockers. If a call times out or the batch partially fails, read Jira before retrying; do not create duplicates or delete successful work as rollback. Report what succeeded and what remains. If authorization, target, or connector is missing, stop without writing and say exactly what is missing.

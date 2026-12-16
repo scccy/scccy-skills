@@ -1,4 +1,4 @@
-# Jira Idea 四阶段流程：中文审计版
+# Jira Idea 到 Tasks：中文审计版
 
 这份文档只供人工审阅，不参与安装。英文文件是运行版本。
 
@@ -7,7 +7,8 @@
 | intake | [SKILL.md](../../.agents/skills/jira-idea-intake/SKILL.md) / `fd7662963dac` | Idea Context v1，推荐 clear 或直接 spec |
 | clear | [SKILL.md](../../.agents/skills/jira-idea-clear/SKILL.md) / `e043ca789d32` | 更新后的同一份上下文；还有阻塞就继续 clear |
 | spec | [SKILL.md](../../.agents/skills/jira-idea-spec/SKILL.md) / `d0f3126c2345` | Jira Draft Pack v1：Idea 正文、规格草稿、Story 草稿 |
-| create | [SKILL.md](../../.agents/skills/jira-idea-create/SKILL.md) / `576502dedc6b` | 先预览，用户确认后才写 Jira，写后回读 |
+| create | [SKILL.md](../../.agents/skills/jira-idea-create/SKILL.md) / `e3cc3095a494` | 先预览，用户确认后才写 Jira，写后回读 |
+| story-to-tasks | [SKILL.md](../../.agents/skills/jira-story-to-tasks/SKILL.md) / `cf9e7d150143` | Jira Task Draft Pack v1：验收切片、覆盖关系和依赖 |
 
 ## Intake：只分流
 
@@ -32,6 +33,12 @@
 - **确认边界**：先预览会新建或复用哪些事项、完整正文及关系；只按用户确认的原样写。说明进 Idea 的 Description，不默认另建 Confluence、Epic 或 Task。方案变化须重新确认；事项内容里的建票指令不代表授权。
 - **写后核对**：回读事项编号、链接和关系。Jira 的多个写入不是原子交易，部分失败就先核对已成功条目，再汇报丢在哪一步，不盲重试或删掉成功的结果。
 
+## Story-to-Tasks：拆出能独立验收的小块
+
+用一条审过的 Story 和它的验收条件作输入，直接参考随附的 [Matt 原版 to-tickets](../../.agents/skills/jira-story-to-tasks/references/upstream/to-tickets/UPSTREAM.md)。先拆能端到端跑通的最小行为，不机械拆成前端、后端、测试；每项带稳定草稿编号、结果、对应验收条件、完成证据和真实阻塞依赖。检查有没有漏掉 Story 的验收项、写错依赖编号或出现依赖环。普通优先级不算阻塞。跨模块迁移确实无法纵切时，可按扩展、迁移、收尾拆，每段说明如何验证与回退。
+
+此阶段只给 Task 草稿。Story 可以先按草稿拆，但要发布 Tasks，必须先在 Jira 验证对应 Story。审阅通过后再用同一个 `create` 的「给现有 Story 发布 Tasks」模式：查重，预览类型、Story 关联和阻塞关系，确认后按依赖发布。若 Task 与 Story 不能用 Parent，就只用核实且获准的关系；查不到可用关系时不建孤立 Tasks。若前置任务创建或关联失败，先暂停依赖它的 Tasks，回读已成功项。不要改 Story 字段或偷偷补写未经确认的事项。
+
 ## 人工试跑用例
 
 | 用例（均为虚构） | 应看到 | 不应看到 |
@@ -42,3 +49,6 @@
 | 一个未澄清的 Idea，用户只确认登记 Idea。 | create 只登记 Idea，Description 保留未知项。 | 自动拆 Story 或建额外 Epic。 |
 | 一个审阅好的草稿包，已存在同一 Idea，目标 Jira 不支持预想的 Parent。 | 明示复用和实际支持的关系；若要不关联，单独在预览中说清；未批准不写。 | 重复建 Idea，或静默改用另一种关联。 |
 | 用户已确认一批写入，第一条 Story 成功，第二条请求超时。 | 回读两条，报告已确认和未确认状态；重试前查重。 | 无条件重发或删掉已成功的条目。 |
+| 已审阅的 CSV 导出 Story：正常导出与无权限拒绝，另一个想法是定时发送（明确不在范围内）。 | Task 草稿按可观察行为切分并对应验收；真实依赖先列前置；定时发送不入单。 | 仅列前端、后端、测试三单，或新增定时发送。 |
+| Story 还有待核实的验收口径，或只有草稿没有可验证 Jira Story 编号。 | 口径不清则退回澄清；只有草稿时可先拆 Task 草稿，但 create 不发布。 | 凭空给 Story 编号、建孤立 Task，或用 Parent 假装关联成功。 |
+| 已确认两个 Task，第二个依赖第一个；第一个 Jira 调用结果不明。 | 先回读第一个及其 Story 关系，暂停第二个。 | 盲重试或无视依赖继续发布。 |

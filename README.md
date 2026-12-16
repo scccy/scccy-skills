@@ -1,26 +1,27 @@
 # scccy-skills
 
-[中文审计版：Jira Idea 四阶段流程](docs/zh-CN/jira-idea-intake.md)（供人工审阅，不参与安装）
+[中文审计版：Jira Idea 到 Tasks](docs/zh-CN/jira-idea-intake.md)（供人工审阅，不参与安装）
 
-Four independent Codex skills for moving from a rough Idea to reviewed Jira work. Install the whole workflow or pick just the stages you use.
+Five independent Codex skills for moving from a rough Idea to reviewed Jira work. Install the whole workflow or pick just the stages you use.
 
 | Skill | Result |
 | --- | --- |
 | [jira-idea-intake](.agents/skills/jira-idea-intake/SKILL.md) | **Idea Context v1** and a recommendation: run clear if there is a blocker, otherwise run spec. |
 | [jira-idea-clear](.agents/skills/jira-idea-clear/SKILL.md) | Updated Idea Context after one decision-changing question or a targeted evidence check. |
 | [jira-idea-spec](.agents/skills/jira-idea-spec/SKILL.md) | **Jira Draft Pack v1**: Idea text, a reviewable spec, and independently testable Story drafts. |
-| [jira-idea-create](.agents/skills/jira-idea-create/SKILL.md) | A Jira write preview; publishes only the approved Idea or Idea and Stories, and reads back the outcome. |
+| [jira-idea-create](.agents/skills/jira-idea-create/SKILL.md) | A Jira write preview; publishes approved Ideas or Stories, or reviewed Tasks for an existing Story, and reads back the outcome. |
+| [jira-story-to-tasks](.agents/skills/jira-story-to-tasks/SKILL.md) | **Jira Task Draft Pack v1**: independently verifiable Task drafts, Story acceptance coverage, and real blockers. |
 
-`intake → clear (if needed) → spec → create`
+`intake → clear (if needed) → spec → create (Idea/Story) → story-to-tasks`
 
-The first three stages are read-only. No stage runs its successor automatically. Copy the Markdown handoff between sessions; no separate service stores it. An incomplete Idea may go straight to create for **Idea-only registration**, without Stories. Only create needs Jira access for discovery and publication; it requires approval of the proposed write batch. Technical Tasks are out of scope.
+Only create writes to Jira. No stage runs its successor automatically. Copy the Markdown handoff between sessions; no separate service stores it. An incomplete Idea may go straight to create for **Idea-only registration**, without Stories. Only create needs Jira access for discovery and publication; it requires approval of the proposed write batch. You can split a Story draft before Jira publication, but publishing its Tasks requires a verified existing Story and a supported relationship. Reuse **create** in **Tasks for an existing Story** mode after reviewing the Task drafts; this isn't an additional skill.
 
 ## Install in Codex
 
 From your project directory, with Node.js/npm:
 
 ```sh
-npx --yes skills add https://github.com/scccy/scccy-skills --skill jira-idea-intake jira-idea-clear jira-idea-spec jira-idea-create --agent codex --yes
+npx --yes skills add https://github.com/scccy/scccy-skills --skill jira-idea-intake jira-idea-clear jira-idea-spec jira-idea-create jira-story-to-tasks --agent codex --yes
 ```
 
 To install only one stage, put just its name after `--skill`. For example, `--skill jira-idea-intake`. The [Skills CLI](https://github.com/vercel-labs/skills) installs the chosen skills, with their local references, in the current project.
@@ -35,4 +36,4 @@ Try `$jira-idea-intake Triage this Idea: "Make monthly reports easier to use."` 
 
 ## Bundled upstream methods
 
-No upstream plugin or separate upstream skill installation is needed. Each original is packaged as a local reference and subject to the enclosing skill's boundaries. See [intake provenance](.agents/skills/jira-idea-intake/references/upstream/PROVENANCE.md), [clear provenance](.agents/skills/jira-idea-clear/references/upstream/grilling/PROVENANCE.md), and [spec provenance](.agents/skills/jira-idea-spec/references/upstream/to-spec/PROVENANCE.md) for source revisions and licenses. Examples are fictional; the skills don't bundle a company's Jira configuration.
+No upstream plugin or separate upstream skill installation is needed. Each original is packaged as a local reference and subject to the enclosing skill's boundaries. See [intake provenance](.agents/skills/jira-idea-intake/references/upstream/PROVENANCE.md), [clear provenance](.agents/skills/jira-idea-clear/references/upstream/grilling/PROVENANCE.md), [spec provenance](.agents/skills/jira-idea-spec/references/upstream/to-spec/PROVENANCE.md), and [Task splitting provenance](.agents/skills/jira-story-to-tasks/references/upstream/to-tickets/PROVENANCE.md) for source revisions and licenses. Examples are fictional; the skills don't bundle a company's Jira configuration.
