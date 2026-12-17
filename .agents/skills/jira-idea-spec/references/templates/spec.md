@@ -7,7 +7,7 @@
 - 对齐输入：〈align.md R1／G01；直接确认输入导入时写来源；必填〉
 - 范围：〈本规格覆盖的已确认范围；不在 align 内的内容不得写入〉
 
-> 组织思路参考 GitHub Spec Kit 官方规格模板（固定版本：<https://github.com/github/spec-kit/blob/756d63212987152564ed0a52ddfd7f8e9b504e09/templates/spec-template.md>，入口：<https://github.com/github/spec-kit/blob/main/templates/spec-template.md>）。这是本工作区的中文自有模板，不依赖、不安装、不运行 Spec Kit，也不要求另建分支或流程。`align.md` 的已确认目标是唯一需求基线，本文件不得反向扩大范围；`clear.md` 证据按需引用。原有 `AC` 编号和 Story 映射继续保留。
+> 组织思路参考 GitHub Spec Kit 官方规格模板（固定版本：<https://github.com/github/spec-kit/blob/756d63212987152564ed0a52ddfd7f8e9b504e09/templates/spec-template.md>，入口：<https://github.com/github/spec-kit/blob/main/templates/spec-template.md>）。这是本工作区的中文自有模板，不依赖、不安装、不运行 Spec Kit，也不要求另建分支或流程。`align.md` 的已确认目标是唯一需求基线，本文件不得反向扩大范围；`clear.md` 证据按需引用。原有 `AC` 编号和 Story 映射继续保留。本文件是后续经明确批准后随 Idea 上传的上下文文件之一；与 `clear.md`、`align.md` 一起必须让 Jira 读者不依赖本机路径或私有链接即可理解完整来龙去脉。
 
 ## 用户场景与测试
 
