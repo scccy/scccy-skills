@@ -5,7 +5,7 @@
 | 阶段 | 英文文件 / 对照 Git blob | 输出 |
 | --- | --- | --- |
 | intake | [SKILL.md](../../.agents/skills/jira-idea-intake/SKILL.md) / `4b5aa93b5947` | Idea Context v1，推荐 clear 或直接 spec |
-| clear | [SKILL.md](../../.agents/skills/jira-idea-clear/SKILL.md) / `ec7cac185177` | 更新后的同一份上下文；还有阻塞就继续 clear |
+| clear | [SKILL.md](../../.agents/skills/jira-idea-clear/SKILL.md) / `ca052dfc3cb7` | 更新后的同一份上下文；还有阻塞就继续 clear |
 | align | [SKILL.md](../../.agents/skills/jira-idea-align/SKILL.md) / `b0d047b43b3a` | 复述并确认 Idea；有分歧退回 clear，确认后推荐 spec |
 | spec | [SKILL.md](../../.agents/skills/jira-idea-spec/SKILL.md) / `52bc966e0341` | Jira Draft Pack v1：Idea 正文、规格草稿、Story 草稿 |
 | create | [SKILL.md](../../.agents/skills/jira-idea-create/SKILL.md) / `29b6a443d94b` | 先预览，用户确认后才写 Jira，写后回读 |
@@ -16,6 +16,7 @@
 | 阶段 | 产物 | 模板 |
 | --- | --- | --- |
 | Intake / Clear / Align | `idea-context.md`：同一份上下文，补澄清或对齐记录，不另起一份 | [共用版式](../../.agents/skills/jira-idea-intake/references/templates/idea-context.md) |
+| Clear 另附 | `clarification-checklist.md`：固定维度、CL 编号、待确认项和出口状态 | [澄清清单](../../.agents/skills/jira-idea-clear/references/templates/clarification-checklist.md) |
 | Spec | `idea.md`、`spec.md`、`stories.md`，连同原 Context 装进 `Jira Draft Pack v1` | [Idea](../../.agents/skills/jira-idea-spec/references/templates/idea.md) · [Spec](../../.agents/skills/jira-idea-spec/references/templates/spec.md) · [Story](../../.agents/skills/jira-idea-spec/references/templates/stories.md) |
 | Create | `jira-write-preview.md`、`jira-write-result.md`：预览和读回结果分开，阻塞只报结果 | [预览](../../.agents/skills/jira-idea-create/references/templates/jira-write-preview.md) · [结果](../../.agents/skills/jira-idea-create/references/templates/jira-write-result.md) |
 | Story-to-Tasks | `tasks.md`：Task 草稿包，保留五项必填 | [Tasks](../../.agents/skills/jira-story-to-tasks/references/templates/tasks.md) |
@@ -33,6 +34,8 @@
 ## Clear：只解决影响结果的未知点
 
 读取上下文，用随附的 [Matt 原版 grilling](../../.agents/skills/jira-idea-clear/references/upstream/grilling/UPSTREAM.md) 判断先解决哪一个决策。已有答案先读；一次只问一个会改变范围、结果或验收的问题。如果要靠实测，就提出一个调查：查什么、什么结果能区分选项、能解锁哪个决定。没有证据或用户确认，不把假设当成答案。把新答案补回同一份上下文；无关键阻塞就标 `READY_FOR_ALIGNMENT`，推荐 align。
+
+Clear 另外交付固定的澄清清单，扫描目标、范围、术语与数据、依赖、验收证据；只问一个能改变决策的问题。已确认答案仍写回 Context。清单供审阅，不是下游必需输入；只有实质阻塞清零才推荐 Align。
 
 ## Align：对齐后再写规格
 

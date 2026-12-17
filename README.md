@@ -24,6 +24,7 @@ Each Task description has five required sections: problem and expected outcome, 
 | Stage | Named handoff |
 | --- | --- |
 | Intake, Clear, Align | `idea-context.md` (updated in place in the handoff, not separate documents) |
+| Clear also returns | `clarification-checklist.md` as a review aid; accepted answers go back into the same context |
 | Spec | `idea.md`, `spec.md`, `stories.md` and the carried-forward context in one Jira Draft Pack |
 | Create | `jira-write-preview.md` before approval; `jira-write-result.md` for the outcome |
 | Story-to-Tasks | `tasks.md` with the five required description sections |
