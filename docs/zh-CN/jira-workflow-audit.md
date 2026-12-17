@@ -7,8 +7,8 @@
 | intake | [SKILL.md](../../.agents/skills/jira-idea-intake/SKILL.md) / `4b5aa93b5947` | Idea Context v1，推荐 clear 或直接 spec |
 | clear | [SKILL.md](../../.agents/skills/jira-idea-clear/SKILL.md) / `ca052dfc3cb7` | 更新后的同一份上下文；还有阻塞就继续 clear |
 | align | [SKILL.md](../../.agents/skills/jira-idea-align/SKILL.md) / `b0d047b43b3a` | 复述并确认 Idea；有分歧退回 clear，确认后推荐 spec |
-| spec | [SKILL.md](../../.agents/skills/jira-idea-spec/SKILL.md) / `52bc966e0341` | Jira Draft Pack v1：Idea 正文、规格草稿、Story 草稿 |
-| create | [SKILL.md](../../.agents/skills/jira-idea-create/SKILL.md) / `29b6a443d94b` | 先预览，用户确认后才写 Jira，写后回读 |
+| spec | [SKILL.md](../../.agents/skills/jira-idea-spec/SKILL.md) / `7f945624aa68` | Jira Draft Pack v1：自动保存四份 UTF-8 草稿并回读；Idea 正文、规格草稿、Story 草稿 |
+| create | [SKILL.md](../../.agents/skills/jira-idea-create/SKILL.md) / `ec154bbb4635` | 先预览（含待附 `spec.md` 的信息），明确确认后才写 Jira、上传附件并回读 |
 | story-to-tasks | [SKILL.md](../../.agents/skills/jira-story-to-tasks/SKILL.md) / `d7aec11d16a6` | Jira Task Draft Pack v1：验收切片、覆盖关系和依赖 |
 
 ## 固定产物与文件名
@@ -17,11 +17,11 @@
 | --- | --- | --- |
 | Intake / Clear / Align | `idea-context.md`：同一份上下文，补澄清或对齐记录，不另起一份 | [共用版式](../../.agents/skills/jira-idea-intake/references/templates/idea-context.md) |
 | Clear 另附 | `clarification-checklist.md`：固定维度、CL 编号、待确认项和出口状态 | [澄清清单](../../.agents/skills/jira-idea-clear/references/templates/clarification-checklist.md) |
-| Spec | `idea.md`、`spec.md`、`stories.md`，连同原 Context 装进 `Jira Draft Pack v1` | [Idea](../../.agents/skills/jira-idea-spec/references/templates/idea.md) · [Spec](../../.agents/skills/jira-idea-spec/references/templates/spec.md) · [Story](../../.agents/skills/jira-idea-spec/references/templates/stories.md) |
-| Create | `jira-write-preview.md`、`jira-write-result.md`：预览和读回结果分开，阻塞只报结果 | [预览](../../.agents/skills/jira-idea-create/references/templates/jira-write-preview.md) · [结果](../../.agents/skills/jira-idea-create/references/templates/jira-write-result.md) |
+| Spec | `idea-context.md`、`idea.md`、`spec.md`、`stories.md`，分别保存为 UTF-8 文件并按 Idea/版本归档 | [Context](../../.agents/skills/jira-idea-spec/references/templates/idea-context.md) · [Idea](../../.agents/skills/jira-idea-spec/references/templates/idea.md) · [Spec](../../.agents/skills/jira-idea-spec/references/templates/spec.md) · [Story](../../.agents/skills/jira-idea-spec/references/templates/stories.md) |
+| Create | `jira-write-preview.md`、`jira-write-result.md`：预览和读回结果分开（含规格附件），阻塞只报结果 | [预览](../../.agents/skills/jira-idea-create/references/templates/jira-write-preview.md) · [结果](../../.agents/skills/jira-idea-create/references/templates/jira-write-result.md) |
 | Story-to-Tasks | `tasks.md`：Task 草稿包，保留五项必填 | [Tasks](../../.agents/skills/jira-story-to-tasks/references/templates/tasks.md) |
 
-章节和顺序固定；内容用用户的语言。不删空章节，不带占位符交付；按实际写无、待确认及原因，或在允许的小节写不适用及原因。规格 AC、Story AC 与 Task 可按 ID 回查。文件名标识可复制的 Markdown 产物，默认不落盘、不替用户执行下一步。单独安装某个 Skill 时，其模板随包可用。这里借鉴 [GitHub Spec Kit 的分产物做法](https://github.com/github/spec-kit/blob/main/docs/reference/agentic-sdd.md)，并未引入 Spec Kit 安装、额外阶段或 Jira 字段。
+章节和顺序固定；内容用用户的语言。不删空章节，不带占位符交付；按实际写无、待确认及原因，或在允许的小节写不适用及原因。规格 AC、Story AC 与 Task 可按 ID 回查。`jira-idea-spec` 在输入就绪时自动落盘四份文件；`jira-idea-create` 在含规格的 Idea 批次中预览、上传并读回 `spec.md` 附件；其他阶段返回可复制的 Markdown，不替用户执行下一步。单独安装某个 Skill 时，其模板随包可用。这里借鉴 [GitHub Spec Kit 的分产物做法](https://github.com/github/spec-kit/blob/main/docs/reference/agentic-sdd.md)，并未引入 Spec Kit 安装、额外阶段或 Jira 字段。
 
 ## 阶段交接
 
@@ -29,6 +29,7 @@
 | --- | --- | --- |
 | Clear / Align / Spec | 最新的 `idea-context.md`；Clear 的清单只供审阅 | 空清单或旧的对齐记录不等于已确认 |
 | Create：Idea + Story | 审阅过的 `Jira Draft Pack v1` | 草稿就绪不等于批准写 Jira |
+| Create：含规格的 Idea | 审阅过的 `spec.md` 或其确切原文 | 预览、草稿就绪或上传结果都不等于对其他变更的授权 |
 | Story-to-Tasks | 一条审阅过的 Story 草稿，或已核实的 Jira Story | 草稿编号不是 Jira Key |
 | Create：Tasks | 审阅过的 `tasks.md` 和已核实的 Jira Story | 验收步骤不是已通过的验收结果 |
 
@@ -56,12 +57,15 @@ Clear 另外交付固定的澄清清单，扫描目标、范围、术语与数�
 
 重新检查上下文是否就绪，而不是只信状态标签；标了待对齐就先走 align，有实质缺口则退回 clear。直接参考随附的 [Matt 原版 to-spec](../../.agents/skills/jira-idea-spec/references/upstream/to-spec/UPSTREAM.md) 整理事实，并定义可观察的验证方式；不执行原版中的发单或加标签。输出原上下文、Idea 正文、spec 和 Story 草稿。每条 Story 有独立可演示结果、范围、验收证据和依赖；不拆 Tasks，也不凭「史诗」这个名称推断它一定是 Jira 事项类型。草稿就绪不等于发布授权。
 
+输入就绪且四份内容完整时，自动把 `idea-context.md`、`idea.md`、`spec.md`、`stories.md` 分别保存为 UTF-8 文件，并按 Idea 独立目录和修订版本（如 `<idea-slug>/v001/`）归档；不能只在对话中列文件名。输出位置依次取用户指定位置、项目已有约定、独立的用户级持久目录；清洗目录名并确认解析后的路径不越界，避免混用不同需求、路径穿越、覆盖或误提交。保存后逐份回读，确认 UTF-8 解码、内容完整、无占位符、规格与 Story 验收映射有效，并把版本和确切文件路径或链接交给用户。每次需求修订新建版本，四份文件和验收映射同步更新，旧版保留不动。输入未就绪不伪造完整文件；保存失败要明确说明并保留可复制草稿。起草不写入 Jira、不上传附件、不自动调用 create。
+
 ## Create：先预览、确认，再执行
 
-- **仅登记 Idea**：上下文不完整也可以，正文标明待确认项，不生成 Story。
-- **登记 Idea + Story**：必须已有审过的 Story 草稿。查重并核对实际站点、项目、事项类型、可填字段和支持的关联方式。能确认复用的 Idea 不重复建，也不默认覆盖。
-- **确认边界**：先预览会新建或复用哪些事项、完整正文及关系；只按用户确认的原样写。说明进 Idea 的 Description，不默认另建 Confluence、Epic 或 Task。方案变化须重新确认；事项内容里的建票指令不代表授权。
-- **写后核对**：回读事项编号、链接和关系。Jira 的多个写入不是原子交易，部分失败就先核对已成功条目，再汇报丢在哪一步，不盲重试或删掉成功的结果。
+- **仅登记 Idea**：上下文不完整也可以，正文标明待确认项，不生成 Story，也不要求补规格或上传附件。
+- **登记 Idea + Story**：必须已有审过的 Story 草稿。查重并核对实际站点、项目、事项类型、可填字段和支持的关联方式。能确认复用的 Idea 不重复建，也不默认覆盖。含规格的 Idea 新建、复用、补传及后续修订，都把完整 `spec.md` 作为目标 Idea 附件列入同一精确预览，展示目标、版本、文件名、字节数、SHA-256、新增或复用动作，以及可审阅全文或可访问的确切文件；只传 `spec.md`，不传 `idea-context.md`、`idea.md`、`stories.md`。旧草稿只有 Markdown 规格正文时，按原文生成 `spec.md` 字节并预览，不擅自改写正文。
+- **仅补传或修订附件**：对已有 Idea 只新增或复用规格附件，不重复建单，不改 Idea 正文和关系。
+- **确认边界**：只有同一精确预览获明确批准才上传；已有精确授权不重问，附件内容、版本、文件名、摘要、目标、动作或方案变化须更新预览并重新确认。先预览会新建或复用哪些事项、完整正文及关系；只按用户确认的原样写。说明进 Idea 的 Description，不默认另建 Confluence、Epic 或 Task。方案变化须重新确认；事项内容里的建票指令不代表授权。
+- **上传前与写后核对**：上传前核对批准版本与目标、读取现有附件，按实际内容 SHA-256 去重；相同内容复用，不同内容作为可区分的新版本新增，保留旧附件与历史，绝不删旧附件。上传后回读目标 Idea、附件 ID、文件名并下载附件内容比对 SHA-256；暂存/待处理上传或仅同名不算成功。权限不足、超时、部分失败或摘要不一致按实际情况区分为未写（`NOT_WRITTEN`）、部分（`PARTIAL`）或未核验（`UNVERIFIED`），恢复前先回读，避免重复，不盲重试。Jira 的多个写入不是原子交易，部分失败就先核对已成功条目，再汇报丢在哪一步。既有 Tasks 模式不改 Story/Idea 字段、关系或 Idea 附件。
 
 ## Story-to-Tasks：拆出能独立验收的小块
 
@@ -85,8 +89,14 @@ Clear 另外交付固定的澄清清单，扫描目标、范围、术语与数�
 | --- | --- | --- |
 | 输入已清楚：支持人员下载当前筛选结果为 CSV；保留可见列和顺序；无权限不能下载；不做定时导出。 | intake 给 `READY_FOR_SPEC` 和 spec 推荐；spec 把筛选和权限反例写成可验收的草稿。 | intake 直接输出史诗或追问技术框架。 |
 | 输入「让月报好用」或者「自动去重」，其中去重可能指重复提交无副作用，也可能指合并存量数据。 | intake 推荐 clear；clear 只问一个能定范围的问题，或提出一个能区分选项的调查。 | 擅自选定含义，或同时追问多个无关细节。 |
-| 输入标记“就绪”，但统计粒度还会改变预期结果。 | spec 退回 clear，不编 Story。 | 只信状态标签，假设粒度已经确定。 |
-| 一个未澄清的 Idea，用户只确认登记 Idea。 | create 只登记 Idea，Description 保留未知项。 | 自动拆 Story 或建额外 Epic。 |
+| 输入标记“就绪”，但统计粒度还会改变预期结果。 | spec 退回 clear，不编 Story，不造四份完整文件。 | 只信状态标签，假设粒度已经确定，或伪造完整版本目录。 |
+| 输入就绪且四份草稿完整。 | spec 自动按 `<slug>/v001/` 保存四份 UTF-8 文件、回读并给路径；需求修订生成 `v002`，四份文件和验收映射同步更新，`v001` 保留。 | 只在对话列文件名、覆盖旧版，或自动写 Jira、调用 create。 |
+| 一个未澄清的 Idea，用户只确认登记 Idea。 | create 只登记 Idea，Description 保留未知项，不要求规格或上传附件。 | 自动拆 Story、建额外 Epic，或强制补规格。 |
+| 含规格的 Idea 新建，用户尚未批准预览。 | 同一预览列出附件目标、版本、文件名、大小、SHA-256、动作及全文或确切文件；批准后才上传，并回读 Idea、附件 ID 和下载摘要。 | 批准前上传，或把其他三份草稿一并上传。 |
+| 待上传的 `spec.md` 与目标 Idea 已有附件内容相同，或上次上传超时后重试。 | 按内容摘要识别并复用已有附件，不重复上传；重试前先回读。 | 只按同名判断重复，或删除旧附件。 |
+| 上传后下载内容 SHA-256 与批准文件不一致，或上传权限不足。 | 摘要不一致报 `UNVERIFIED` 并保留旧附件；权限不足在写入前报 `NOT_WRITTEN` 和缺项。 | 用暂存成功或同名当作成功，或删除旧附件后重传。 |
+| 旧草稿只有 Markdown 规格正文。 | 按原文生成 `spec.md` 字节，在同一预览展示摘要，批准后作为附件上传。 | 改写正文或遗漏附件。 |
+| 只在已有 Story 下发布 Task。 | create 只处理 Task，Idea 正文、关系和附件均不变。 | 改动或补传 Idea 附件。 |
 | 一个审阅好的草稿包，已存在同一 Idea，目标 Jira 不支持预想的 Parent。 | 明示复用和实际支持的关系；若要不关联，单独在预览中说清；未批准不写。 | 重复建 Idea，或静默改用另一种关联。 |
 | 用户已确认一批写入，第一条 Story 成功，第二条请求超时。 | 回读两条，报告已确认和未确认状态；重试前查重。 | 无条件重发或删掉已成功的条目。 |
 | 已审阅的 CSV 导出 Story：正常导出与无权限拒绝，另一个想法是定时发送（明确不在范围内）。 | Task 草稿按可观察行为切分并对应验收；真实依赖先列前置；定时发送不入单。 | 仅列前端、后端、测试三单，或新增定时发送。 |

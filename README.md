@@ -9,13 +9,13 @@ Six independent Codex skills for moving from a rough Idea to reviewed Jira work.
 | [jira-idea-intake](.agents/skills/jira-idea-intake/SKILL.md) | **Idea Context v1** and a recommendation: run clear if there is a blocker, otherwise run spec. |
 | [jira-idea-clear](.agents/skills/jira-idea-clear/SKILL.md) | Updated Idea Context after one decision-changing question or a targeted evidence check, then recommends align when blockers are resolved. |
 | [jira-idea-align](.agents/skills/jira-idea-align/SKILL.md) | Restates and confirms the Idea after clear, or sends an unresolved decision back to clear. [中文审计版](docs/zh-CN/jira-idea-align.md) |
-| [jira-idea-spec](.agents/skills/jira-idea-spec/SKILL.md) | **Jira Draft Pack v1**: Idea text, a reviewable spec, and independently testable Story drafts. |
-| [jira-idea-create](.agents/skills/jira-idea-create/SKILL.md) | A Jira write preview; publishes approved Ideas or Stories, or reviewed Tasks for an existing Story, and reads back the outcome. |
+| [jira-idea-spec](.agents/skills/jira-idea-spec/SKILL.md) | **Jira Draft Pack v1** saved as four UTF-8 files under an Idea and revision: Idea Context, Idea draft, reviewable spec, and independently testable Story drafts. |
+| [jira-idea-create](.agents/skills/jira-idea-create/SKILL.md) | A Jira write preview; publishes approved Ideas or Stories, attaches the approved full `spec.md` to an Idea when supplied, or publishes reviewed Tasks for an existing Story, and reads back the outcome. |
 | [jira-story-to-tasks](.agents/skills/jira-story-to-tasks/SKILL.md) | **Jira Task Draft Pack v1**: independently verifiable Task drafts, Story acceptance coverage, and real blockers. |
 
 `intake → [clear → align, when clarification is needed] → spec → create (Idea/Story) → story-to-tasks → create (Tasks)`
 
-Already clear Ideas can still go from intake straight to spec; call align explicitly if they need review. All six are explicit-only in Codex: invoke them as `$skill-name` (for example, `$jira-idea-intake`). Codex doesn't load them implicitly, and no stage runs its successor automatically. Copy the Markdown handoff between sessions; no separate service stores it. An incomplete Idea may go straight to create for **Idea-only registration**, without Stories. Only create can write to Jira, and it requires approval of the proposed write batch. Drafting can use supplied context without Jira; reading a Jira Story by key requires authorized read access. You can split a Story draft before Jira publication, but publishing its Tasks requires a verified existing Story and a supported relationship. Reuse **create** in **Tasks for an existing Story** mode after reviewing the Task drafts; this isn't an additional skill.
+Already clear Ideas can still go from intake straight to spec; call align explicitly if they need review. All six are explicit-only in Codex: invoke them as `$skill-name` (for example, `$jira-idea-intake`). Codex doesn't load them implicitly, and no stage runs its successor automatically. Pass the named handoff between sessions; `jira-idea-spec` saves its ready draft pack locally, and no separate service stores workflow state. An incomplete Idea may go straight to create for **Idea-only registration**, without Stories or a required spec. Only create can write to Jira or upload approved spec attachments, and it requires approval of the proposed write batch. Drafting can use supplied context without Jira; reading a Jira Story by key requires authorized read access. You can split a Story draft before Jira publication, but publishing its Tasks requires a verified existing Story and a supported relationship. Reuse **create** in **Tasks for an existing Story** mode after reviewing the Task drafts; this isn't an additional skill.
 
 Each Task description has five required sections: problem and expected outcome, acceptance criteria, affected surfaces, behaviors that must not change, and test requirements with reproducible steps and evidence. The draft skill produces them and create checks them again before offering a write preview. This checks the Task description; it does not execute the acceptance tests. See the [中文审计版](docs/zh-CN/jira-workflow-audit.md#story-to-tasks拆出能独立验收的小块).
 
@@ -25,11 +25,11 @@ Each Task description has five required sections: problem and expected outcome, 
 | --- | --- |
 | Intake, Clear, Align | `idea-context.md` (updated in place in the handoff, not separate documents) |
 | Clear also returns | `clarification-checklist.md` as a review aid; accepted answers go back into the same context |
-| Spec | `idea.md`, `spec.md`, `stories.md` and the carried-forward context in one Jira Draft Pack |
-| Create | `jira-write-preview.md` before approval; `jira-write-result.md` for the outcome |
+| Spec | `idea-context.md`, `idea.md`, `spec.md`, `stories.md` in one Jira Draft Pack, saved as four UTF-8 files under an Idea/version directory |
+| Create | `jira-write-preview.md` before approval; `jira-write-result.md` for the outcome and attachment read-back |
 | Story-to-Tasks | `tasks.md` with the five required description sections |
 
-Borrowing the named-artifact convention from [GitHub Spec Kit](https://github.com/github/spec-kit/blob/main/docs/reference/agentic-sdd.md), each stage's templates ship with the skill. These names identify copyable Markdown, not automatic workspace writes. No Spec Kit install is required.
+Borrowing the named-artifact convention from [GitHub Spec Kit](https://github.com/github/spec-kit/blob/main/docs/reference/agentic-sdd.md), each stage's templates ship with the skill. `jira-idea-spec` automatically saves all four files for a ready pack, choosing the user's location, the project's convention, or an independent user-level directory, and keeps earlier revisions. `jira-idea-create` includes only the full `spec.md` attachment in the same preview as the Idea batch, with target, version, filename, size, SHA-256, and add/reuse action; Idea-only registration requires no spec, and the other three files are never attached. Approval is required before uploading, and uploads are deduplicated by actual content and verified by read-back. No Spec Kit install is required; other stages return copyable Markdown.
 
 [See the Chinese audit for what to pass to the next stage](docs/zh-CN/jira-workflow-audit.md#阶段交接).
 
