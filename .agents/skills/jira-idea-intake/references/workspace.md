@@ -1,35 +1,34 @@
 # Jira Idea workspace
 
-All six Jira Idea skills share one persistent workspace per Idea. The first stage creates or locates it; every stage reads the latest relevant saved upstream artifact from it, writes its own Markdown and state into the workspace, and updates the top-level `README.md`. Saving the workspace is local only: it never writes to Jira, uploads attachments, invokes another skill, or counts as approval for a later stage.
+All six Jira Idea skills share one persistent workspace per Idea. The first skill entered creates or locates it and records its location before saving anything; every stage reads the latest relevant saved upstream file from it, updates its own single Markdown file in place, and updates the top-level `README.md`. Saving the workspace is local only: it never writes to Jira, uploads attachments, invokes another skill, or counts as approval for a later stage.
 
-## Directory layout
+## One Idea, one directory, one file per concern
 
-One Idea has one stable directory. The six skills cover seven stages because `jira-idea-create` publishes Idea/Story batches and Task batches separately:
+One Idea has one stable directory and a fixed set of single files. Revisions update the same file in place with a short revision log; do not create per-round or per-revision directories, dated files, or copies of the same requirement.
 
 ```text
 <root>/<readable-title-slug>-<idea-id>/
-|-- README.md
-|-- 01-intake/vNNN/idea-context.md
-|-- 02-clear/vNNN/clarifications.md
-|-- 02-clear/vNNN/idea-context.md
-|-- 03-align/vNNN/idea-context.md
-|-- 04-spec/vNNN/idea-context.md
-|-- 04-spec/vNNN/idea.md
-|-- 04-spec/vNNN/spec.md
-|-- 04-spec/vNNN/stories.md
-|-- 05-publish/bNNN/jira-write-preview.md
-|-- 05-publish/bNNN/jira-write-result.md
-|-- 06-tasks/<StoryKey or stable Story draft ID>/vNNN/tasks.md
-|-- 07-task-publish/bNNN/jira-write-preview.md
-`-- 07-task-publish/bNNN/jira-write-result.md
+|-- README.md             # global index: links, state, revisions, keys, mapping, dependencies, batches, re-review
+|-- clear.md              # one file: intake's initial problem & sources + every stable CL thread and round
+|-- align.md              # one file: only the current aligned target, audience, boundaries, decisions & outcomes
+|-- spec.md               # one file: the spec derived from the confirmed align.md baseline
+|-- stories.md            # one file: Story delivery mapping and publishable Story content
+|-- tasks/
+|   `-- <StoryKey or stable Story draft ID>.md   # one file per Story; T01 etc. are scoped to this file
+`-- jira/
+    |-- preview.md        # previews for ALL publish batches, appended by batch ID bNNN
+    `-- result.md         # actual results/read-backs for ALL publish batches, appended by batch ID bNNN
 ```
 
-- `README.md` is the entry point and authoritative index for this Idea.
-- Name artifacts by their content. Never name a business artifact `jira-idea-spec.md` or `jira-idea-create.md`.
-- `vNNN` is a per-stage revision (`v001`, `v002`, ...); under `06-tasks` it is also per Story. `bNNN` is a publish batch (`b001`, `b002`, ...). A single batch can include multiple Stories.
-- Create only directories and files that are really produced. Do not create empty stage directories or placeholder artifacts for stages not reached. Within a publish batch, write the preview before approval and write `jira-write-result.md` only after an actual execution attempt (including a blocked attempt); an unexecuted preview has no result file.
-- Never reuse, overwrite, or rebuild an existing version or batch. Keep all earlier versions, batches, and history in the same Idea directory.
-- Under `06-tasks`, use the verified Story key when known; otherwise use a stable Story draft ID. Task IDs such as `T01` are scoped to their Story directory, so different Stories can each have a `T01`. Keep an existing Story directory name stable and record a later key mapping in `README.md` instead of silently moving history.
+- Create only files and directories that were actually produced. Do not create empty stage directories, placeholder files, or future results. An unexecuted preview has a section in `preview.md` and no entry in `result.md`; a blocked attempt before any preview may have a `result.md` entry with `NOT_WRITTEN` and no preview section.
+- These single files replace the earlier stage/version directory layout. Never create `01-intake/`, `02-clear/`, `03-align/`, `04-spec/`, `05-publish/`, `06-tasks/`, `07-task-publish/`, `vNNN/`, `bNNN/`, `idea-context.md`, `clarifications.md`, or a separate `idea.md` for new work; those paths are only legacy inputs (see Legacy and mid-entry below).
+- Name the business artifacts by content: `clear.md`, `align.md`, `spec.md`, `stories.md`, `tasks/<Story>.md`, `jira/preview.md`, `jira/result.md`. Never use `jira-idea-spec.md` or `jira-idea-create.md` as business filenames.
+- `clear.md` is the only clarification record. Intake writes the initial problem, sources, scope, evidence, and assumptions into it. Clear keeps stable `CL` IDs (for example `CL01`) in the same file and threads multiple sources, consecutive Q&A rounds, evidence, decisions, superseded conclusions, and open items under each ID. Never renumber or delete an old CL; later answers append a round on the same CL or explicitly supersede an earlier conclusion.
+- `align.md` is the only alignment target. It contains only the currently aligned target(s), audience, boundaries, key decisions, observable outcomes, and evidence, citing `CL` IDs and stable target IDs such as `G01`. It does not copy old discussion, proposals, or superseded targets; a short revision log records what changed and which downstream files/batches need re-review.
+- `spec.md` is the only local specification and is derived only from the confirmed `align.md` baseline. It may cite `clear.md` evidence as needed but must not introduce requirements outside the confirmed alignment. Follow the spec template's Spec Kit-inspired structure; keep existing Story and spec `AC` IDs and mappings when adding `FR`/`SC` items.
+- `stories.md` holds the Story delivery mapping and publishable Story content in one place; `tasks/<...>.md` holds one Story's Task draft. Both record their upstream revisions. Do not maintain the same requirement in multiple synonymous files.
+- `jira/preview.md` and `jira/result.md` are append-only batch logs. Batch IDs `bNNN` are one sequence per Idea across all modes (Idea, Idea + Story, spec attachment, Task); a batch may span multiple Stories. Append a new batch section without rewriting, deleting, or renumbering earlier batch sections. Record mode, upstream file revisions/fingerprints, target, exact approved scope, and actual submitted scope. Never use `result.md` before an actual execution attempt; never fabricate a result for an unexecuted preview.
+- The local `spec.md` is the single current working spec. Jira attachments are immutable snapshots uploaded only for an approved batch; keep all existing Jira attachments and never delete or overwrite them. Earlier local content is retained only through the short revision log, `clear.md`/`align.md` provenance, and `jira/preview.md`/`result.md` batch records, not through duplicate local spec files.
 
 ## Root and Idea identity
 
@@ -40,60 +39,76 @@ Choose the first applicable root:
 3. The existing safe user-level persistent root `${XDG_DATA_HOME:-$HOME/.local/share}/jira-idea-drafts/` (or an equivalent user data directory when `XDG_DATA_HOME` is unset or unavailable).
 
 - The first stage creates the workspace and records its location before doing anything else. Report the accessible workspace directory, `README.md`, and this step's file paths on every delivery.
-- Directory name: a readable title slug that supports Unicode and Chinese titles, sanitized to remove path separators, control characters, and leading dots, and never `.` or `..`, followed by `-` and a short stable `idea-id` generated once at creation (for example eight lowercase hex characters). Record `idea-id` in `README.md`.
-- Title changes update the title and metadata in `README.md`; they do not rename the directory. Binding a Jira Idea or Story key for a previously keyless draft updates the mapping in `README.md`; it does not rename the directory.
-- Same title with a different need, site, or project is a different Idea: use a new `idea-id` and directory. Never merge workspaces by similar title, recent modification, or guessed ownership. Find an existing workspace only by an explicit path, recorded `idea-id`, verified Jira key, or user-confirmed ownership. If ambiguous, ask or create a new workspace; do not auto-merge.
-- Support mid-entry from any stage, including a standalone installed skill. Allow starting from an old standalone four-file pack, existing Markdown, or a single Story: create or locate a workspace, copy or reference the inputs into the matching stage/version non-destructively, record the source in `README.md`, and write only after ownership is clear. Do not delete or overwrite the source. Do not fabricate stages that never ran; record that history began at the imported stage.
-- Optionally keep a lightweight root index (for example `<root>/index.md`) listing `idea-id`, directory, current title, known keys, and current stage. It is only a lookup aid: match explicitly, never auto-merge by similarity or modification time, and never let one workspace update overwrite another.
-- Resolve every target path and confirm it stays under the selected root; reject `..` segments and symlink escapes.
-- Never copy whole conversations, credentials, secrets, or unrelated private material into the workspace or skill files. Do not write personal paths or private business drafts into shared skill files. If the chosen root is inside a Git worktree, confirm the workspace is ignored or explicitly excluded; never stage or commit workspace files.
+- Directory name: a readable title slug supporting Unicode and Chinese titles, sanitized to remove path separators, control characters, and leading dots, and never `.` or `..`, followed by `-` and a short stable `idea-id` generated once at creation (for example eight lowercase hex characters). Record `idea-id` in `README.md`.
+- Title changes update the title and metadata in `README.md`; they never rename the directory. Binding a Jira Idea/Story key for a previously keyless draft updates `README.md`, `stories.md` (and the task file's metadata where relevant) without silently renaming the directory or task file.
+- Same title with a different need, site, or project is a different Idea: use a new `idea-id` and directory. Never merge workspaces by similar title, recent modification, or guessed ownership. Find an existing workspace only by an explicit path, recorded `idea-id`, verified Jira key, or user-confirmed ownership. If ambiguous, ask or create a new workspace; never auto-merge.
+- Support mid-entry at any stage, including a standalone installed skill. A standalone four-file pack, older Markdown, or a single Story can be imported or referenced non-destructively after ownership is clear. Record the source in `README.md`; do not fabricate clear/align history that never happened.
+- Optionally keep one lightweight root index (for example `<root>/index.md`) listing `idea-id`, directory, current title, known keys, and current stage. It is only a lookup aid: match explicitly, never auto-merge by similarity or modification time. No extra dependencies, service, or daemon are required.
+- Resolve every target path and confirm it stays under the selected root; reject `..` segments and symlink escapes. Never mix two Ideas in one directory.
+- Never copy whole conversations, credentials, secrets, or unrelated private material into the workspace or skill files. Link or cite authorized sources with only the minimal necessary summary. Do not write personal paths or private business drafts into shared skill files. If the chosen root is inside a Git worktree, confirm the workspace is ignored or explicitly excluded; never stage or commit workspace files.
 
-## Writes and concurrency
+## Stage routing and baseline
 
-- Keep one Idea per workspace. Before adding a version or batch, verify the workspace `idea-id` and confirm the target directory does not already exist. Choose the next unused revision or batch, or report the collision; never overwrite.
-- Serialize workspace edits with a workspace-local exclusive lock (for example a no-clobber `.lock` file or atomic directory creation). For `README.md`, read, validate `idea-id`, update relative links and state together, then write atomically. Release only your own lock. If another writer holds the lock, stop and report instead of mixing or overwriting; do not wait indefinitely or start timers/background jobs.
-- Write a new version or batch in a temporary sibling directory and rename it into place atomically. Never leave partially written content presented as a complete version.
-- If the chosen location is not writable or read-back fails, report the exact failure, keep the complete copyable Markdown in the reply, and never claim the files were saved.
+- The manual, explicit-invocation routing is preserved: `intake` recommends `$jira-idea-clear` for a blocker or `$jira-idea-spec` when clear enough; `clear` recommends `$jira-idea-align` after blockers are resolved; `align` recommends `$jira-idea-spec` after explicit alignment; `spec` recommends `$jira-idea-create`; `story-to-tasks` recommends Task-mode `create` only after a verified Story. Never invoke another skill automatically; saving never enters the next stage.
+- A confirmed `align.md` is the sole valid requirements baseline for `spec.md`. An explicitly supplied, unambiguous idea description with the same substance as an alignment (confirmed target/audience/boundaries/decisions/observable outcomes, with no unresolved material assumptions) is equally valid input for the older direct route. Before deriving `spec.md`, record that confirmed baseline in the single `align.md` with its provenance. Never turn an unconfirmed proposal, assumption, silence, or draft into `对齐状态：已确认`; if alignment is unknown, pending, or stale, stop and recommend `$jira-idea-align` (or `$jira-idea-clear` for a real blocker).
+- Each file records `文档修订` as `R1`, `R2`, ... and the upstream file revision it used (for example `对齐输入：align.md R3 / G01`). Revisions update the file in place with a short revision log; they never create `v001/` or duplicate root files.
 
-## Stage revisions and stale approvals
+## Writes, conflicts, and recovery
 
-- Each saved artifact belongs to a version directory and records the upstream version it used. Before writing, read the latest relevant saved artifact from the workspace; prefer the latest confirmed alignment or spec version when available. Do not silently work from a stale downstream artifact after an upstream change.
-- When an input changes materially, write a new version directory and mark affected downstream versions in `README.md` as needing re-review (`需复核`), including specs, Stories, Tasks, and publish approvals based on the old version. An old approval cannot be reused for changed content; only an unchanged exact batch may reuse its existing approval. Preserve the old versions and approvals as history.
-- Save each clarification round, every not-ready or blocked outcome, every preview, and every actual execution result truthfully with the template's status tokens. Do not fabricate future stages or successful outcomes.
+- Use one workspace-local exclusive lock (for example a `.workspace.lock` directory created atomically). Before editing, read `README.md` and the target files and capture the `idea-id`, revisions, and current byte fingerprints. Acquire the lock, re-read and verify nothing changed; if another writer holds the lock or the state changed, stop and report instead of mixing or overwriting. Release only your own lock; do not wait indefinitely or start timers/background jobs.
+- Update `clear.md`, `align.md`, `spec.md`, `stories.md`, and `tasks/*.md` in place: write the complete new content to a temporary sibling file, then atomically replace the target while holding the lock. Never leave partially written content presented as complete. For `jira/preview.md` and `jira/result.md`, validate the existing file, append a new batch section to the end, write a temp file, and atomically replace; the earlier bytes must remain unchanged.
+- Read back every written file as UTF-8 and compare it with the intended content; confirm required headings, IDs, links, and mappings, and no `〈…〉` placeholders remain. Report `spec.md` byte size and SHA-256 whenever it is created or revised.
+- If the chosen location is not writable or read-back fails, report the exact failure, keep the complete copyable Markdown in the reply, remove only temporary files from this attempt, and never claim files were saved. Preserve existing workspace files untouched on failure.
+- Do not auto-commit, auto-push, or publish workspace content. Draft files never belong in a shared skill repository.
+
+## Revisions, downstream invalidation, and approvals
+
+- A material change to an upstream file produces a new in-place revision (for example `clear.md R2`, `align.md R3`, `spec.md R4`), records what changed and its source in the short revision log, and updates `README.md`'s `修订与复核` table. Mark affected downstream files and publish batches `需复核` or `已失效`, naming the changed upstream revision. Do not silently keep using stale specs or approvals.
+- Each artifact records the upstream revision it was derived from. Before reading downstream or writing a new version, compare those recorded revisions and byte fingerprints with the current upstream files and `README.md`. On a mismatch, stop and re-review; a downstream file becomes current again only after it is explicitly updated in place from the new baseline and its revision advances.
+- `jira/preview.md` records each batch's exact approved content scope and fingerprints (including `spec.md` revision, byte size, and SHA-256 when attached), target, action, and approval state. Before any write, verify the current file bytes/hashes and effective upstream revisions match the approved preview and that `README.md` does not mark the batch stale. If content, revision, hash, target, action, upstream, or scope changed, or the preview was superseded, stop and create a new `bNNN` preview and obtain fresh approval. An old approval can never be replayed for changed content; an exact unchanged already-approved batch need not ask again.
+- Keep status tokens truthful: `NEEDS_CLARIFICATION`, `READY_FOR_ALIGNMENT`, `READY_FOR_SPEC`, `READY_FOR_REVIEW`, `AWAITING_APPROVAL`, `NOT_WRITTEN`, `PARTIAL`, `UNVERIFIED`, `VERIFIED`. Save every clarification round, not-ready/blocked outcome, preview, and actual execution result as it occurs; never fabricate a later stage or a successful outcome.
+
+## Legacy and mid-entry
+
+- Older workspaces using the previous layout (for example `01-intake/vNNN/idea-context.md`, `02-clear/vNNN/{clarifications.md,idea-context.md}`, `03-align/vNNN/idea-context.md`, `04-spec/vNNN/{idea-context.md,idea.md,spec.md,stories.md}`, `05-publish/bNNN/...`, `06-tasks/<Story>/vNNN/tasks.md`, `07-task-publish/bNNN/...`), standalone four-file packs, existing Markdown, or a single Story are read-only legacy inputs until the user confirms ownership and wants to continue.
+- Never bulk move, rename, overwrite, or delete existing user files. When the user explicitly continues or migrates after ownership is confirmed, merge selected content into the fixed root single files (`clear.md`, `align.md`, `spec.md`, `stories.md`, `tasks/<Story>.md`, `jira/preview.md`, `jira/result.md`) non-destructively, record the original paths and any remapped legacy batch IDs under `历史来源（非当前）` in `README.md`, and leave every old file untouched. Do not fabricate intake/clear/align history that never existed.
+- An old spec without a confirmed alignment is not confirmed: mark it as legacy/unreviewed and require align before deriving a new spec. A legacy batch whose original batch ID collides with another is recorded under a new unique `bNNN` with its original path/ID noted, never overwriting an existing batch section.
+- If a later Jira key replaces a stable Story draft ID, keep the already-created `tasks/<name>.md` filename stable and record the binding in `README.md` and `stories.md`; do not silently move history. If a new Story is verified before its task file is created, use its promised Story key as the filename.
 
 ## `README.md`
 
 On every workspace write, update the top-level `README.md` with:
 
-- relative links to all saved artifacts;
-- current stage and the current version of each stage;
+- relative links to every existing artifact and batch log;
+- current stage and status, plus current document revisions of existing files;
 - known Jira site/project and Idea, Story, and Task keys;
 - the draft-to-ticket mapping;
 - dependencies and external blockers;
-- publish batches with mode, preview/result links, approval state, and actual submission scope;
-- revision and re-review notes for downstream versions.
+- publish batches with batch ID, mode, approval state, approved content fingerprints, preview/result links, and actual submission scope;
+- revision and re-review notes marking affected downstream files and old approvals;
+- legacy source paths that are not current.
 
-Use this template when the workspace has no `README.md` yet:
+Use this template when the workspace has no `README.md` yet (keep only rows for files that actually exist; do not create files just to fill rows):
 
 ```md
 # 〈Idea 标题〉
 
 - Idea ID：〈idea-id〉
 - 当前阶段：〈阶段和状态〉
-- 当前版本：〈各阶段当前 vNNN／bNNN，或见下表〉
+- 当前有效修订：〈clear.md R1；align.md R1；spec.md R1；stories.md R1；tasks/... R1；按实际存在填写〉
 - 已知站点和项目：〈Jira 站点／项目；未知写待确认〉
 - 已知 Key：〈Idea／Story／Task；无则写无〉
 
-## 阶段与版本
+## 需求文件
 
-| 阶段 | 当前版本 | 状态 | 产物（相对链接） |
-| --- | --- | --- | --- |
-| 01-intake | 〈v001〉 | 〈状态〉 | [idea-context.md](01-intake/v001/idea-context.md) |
+| 文件 | 当前修订 | 状态 | 上游来源 | 备注 |
+| --- | --- | --- | --- | --- |
+| [clear.md](clear.md) | 〈R1〉 | 〈状态〉 | 〈intake／用户来源〉 | 〈索引说明〉 |
 
 ## 草稿到工单映射
 
-| 草稿／版本 | Jira 对象 | Key 和链接 | 说明 |
-| --- | --- | --- | --- |
+| 本地草稿 | Jira 对象 | Key 和链接 | 发布批次 | 说明 |
+| --- | --- | --- | --- | --- |
 
 ## 依赖
 
@@ -101,11 +116,17 @@ Use this template when the workspace has no `README.md` yet:
 
 ## 发布批次
 
-| 批次 | 模式 | 预览 | 结果 | 批准状态 | 实际提交范围 |
-| --- | --- | --- | --- | --- | --- |
+| 批次 | 模式 | 预览 | 结果 | 批准状态 | 批准内容指纹 | 实际提交范围 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 〈b001〉 | 〈模式〉 | [preview.md](jira/preview.md) | [result.md](jira/result.md) | 〈状态〉 | 〈spec.md 修订和 SHA-256 等〉 | 〈真实范围或未执行〉 |
 
 ## 修订与复核
 
-| 修订 | 原因 | 需复核的下游版本 | 说明 |
-| --- | --- | --- | --- |
+| 修订 | 文件 | 变化摘要 | 受影响下游／批次 | 复核状态 |
+| --- | --- | --- | --- | --- |
+
+## 历史来源（非当前）
+
+| 旧路径或来源 | 原批次／修订 | 说明 |
+| --- | --- | --- |
 ```

@@ -2,16 +2,16 @@
 
 [中文审计版：Jira Idea 到 Tasks](docs/zh-CN/jira-workflow-audit.md)（供人工审阅，不参与安装）
 
-Six independent Codex skills for moving from a rough Idea to reviewed Jira work. Install the whole workflow or pick just the stages you use. All six share one persistent workspace per Idea, so every stage reads the previous saved artifacts and writes its own Markdown, state, and index back to that directory.
+Six independent Codex skills for moving from a rough Idea to reviewed Jira work. Install the whole workflow or pick just the stages you use. All six share one persistent workspace per Idea: every stage reads the previous saved artifacts from it, updates its own single Markdown file in place, and updates the top-level `README.md` index.
 
 | Skill | Result |
 | --- | --- |
-| [jira-idea-intake](.agents/skills/jira-idea-intake/SKILL.md) | Creates or locates the Idea workspace and saves **Idea Context v1** under `01-intake/vNNN/`, then recommends clear if there is a blocker, otherwise spec. |
-| [jira-idea-clear](.agents/skills/jira-idea-clear/SKILL.md) | Saves each clarification round (`clarifications.md` and updated context) under `02-clear/vNNN/`, then recommends align when blockers are resolved. |
-| [jira-idea-align](.agents/skills/jira-idea-align/SKILL.md) | Saves the confirmed alignment in `03-align/vNNN/idea-context.md` and recommends spec; sends an unresolved decision back to clear. [中文审计版](docs/zh-CN/jira-idea-align.md) |
-| [jira-idea-spec](.agents/skills/jira-idea-spec/SKILL.md) | **Jira Draft Pack v1** saved as four UTF-8 files under `04-spec/vNNN/` in the Idea workspace: Idea Context, Idea draft, reviewable spec, and independently testable Story drafts. |
-| [jira-idea-create](.agents/skills/jira-idea-create/SKILL.md) | Saves exact previews and results under `05-publish/bNNN/` (Idea/Story and spec attachments) or `07-task-publish/bNNN/` (Tasks for an existing Story); publishes only after approval and reads back the outcome. |
-| [jira-story-to-tasks](.agents/skills/jira-story-to-tasks/SKILL.md) | Saves **Jira Task Draft Pack v1** under `06-tasks/<StoryKey or stable draft ID>/vNNN/tasks.md` with independently verifiable Task drafts, Story acceptance coverage, and real blockers. |
+| [jira-idea-intake](.agents/skills/jira-idea-intake/SKILL.md) | Creates or locates the Idea workspace, records the initial problem, sources, scope, and evidence in the unique root `clear.md`, then recommends clear if there is a blocker, otherwise spec. |
+| [jira-idea-clear](.agents/skills/jira-idea-clear/SKILL.md) | Threads multiple sources, consecutive Q&A rounds, evidence, decisions, superseded conclusions, and open items under stable `CL` IDs in the same `clear.md`; recommends align when blockers are resolved. |
+| [jira-idea-align](.agents/skills/jira-idea-align/SKILL.md) | Maintains the unique root `align.md` with only the currently aligned target, audience, boundaries, key decisions, and observable outcomes, citing `CL` IDs and stable `G` IDs; recommends spec once explicitly confirmed. [中文审计版](docs/zh-CN/jira-idea-align.md) |
+| [jira-idea-spec](.agents/skills/jira-idea-spec/SKILL.md) | Derives the unique root `spec.md` from the confirmed `align.md` baseline, following the Spec Kit-inspired structure with prioritized independently testable Stories, Given/When/Then AC, FR, and SC IDs, and saves Story delivery mapping and publish records in `stories.md`. |
+| [jira-idea-create](.agents/skills/jira-idea-create/SKILL.md) | Appends exact previews and actual results/read-backs as `bNNN` sections in the same `jira/preview.md` and `jira/result.md` for all modes (Idea/Story/attachment/Task); publishes only after approval and verifies attached `spec.md` by read-back. |
+| [jira-story-to-tasks](.agents/skills/jira-story-to-tasks/SKILL.md) | Saves one `tasks/<StoryKey or stable Story draft ID>.md` per Story with independently verifiable Task drafts, Story acceptance coverage, and real blockers. |
 
 `intake → [clear → align, when clarification is needed] → spec → create (Idea/Story) → story-to-tasks → create (Tasks)`
 
@@ -23,32 +23,36 @@ Each Task description has five required sections: problem and expected outcome, 
 
 Each Idea has one stable directory named `<readable-title-slug>-<idea-id>` under the first applicable root: a user-specified location, the project's existing documented convention, or the safe user-level default `${XDG_DATA_HOME:-$HOME/.local/share}/jira-idea-drafts/`. Titles may be Chinese; the stable `idea-id` keeps identity across title changes and key binding. Same-title Ideas with different needs, sites, or projects get separate workspaces; never auto-merge by similar title or recent modification. Older standalone four-file packs, existing Markdown, or a single Story can be imported or referenced non-destructively after ownership is confirmed.
 
+The workspace keeps **one clear file, one align file, one spec file**. `clear.md` is the single clarification record: intake puts the initial problem and sources there, and clear threads every source link, clarification round, evidence, decision, superseded conclusion, and open item under stable `CL` IDs. `align.md` is the single alignment target: it contains only the current aligned goal, audience, boundaries, key decisions, and observable outcomes, citing `CL`/`G` IDs, not old discussion or solution hypotheses. `spec.md` is the single local specification derived from the confirmed `align.md` baseline; `stories.md` records Story delivery mapping and publishable content without duplicating requirements; `tasks/<StoryKey or stable Story draft ID>.md` holds one Story's Tasks; `jira/preview.md` and `jira/result.md` append every `bNNN` batch in the same files.
+
 ```text
 <root>/<readable-title-slug>-<idea-id>/
-|-- README.md                         # entry point: links, current stage/version, site & keys, mapping, dependencies, batches, re-review notes
-|-- 01-intake/v001/idea-context.md
-|-- 02-clear/v001/{clarifications.md,idea-context.md}
-|-- 03-align/v001/idea-context.md
-|-- 04-spec/v001/{idea-context.md,idea.md,spec.md,stories.md}
-|-- 05-publish/b001/{jira-write-preview.md,jira-write-result.md}
-|-- 06-tasks/<StoryKey or stable Story draft ID>/v001/tasks.md
-`-- 07-task-publish/b001/{jira-write-preview.md,jira-write-result.md}
+|-- README.md                 # global index: links, current stage, revisions, site & keys, draft-to-ticket mapping, dependencies, batches, re-review notes
+|-- clear.md                  # one file: intake's initial problem & sources + all CL threads and clarification rounds
+|-- align.md                  # one file: only the current aligned targets, boundaries, decisions & observable outcomes (cites CL/G IDs)
+|-- spec.md                   # one file: Spec Kit-inspired spec derived from the confirmed align.md baseline
+|-- stories.md                # one file: Story delivery mapping and publish records
+|-- tasks/
+|   `-- <StoryKey or stable Story draft ID>.md   # one file per Story; T01 etc. are scoped to this file
+`-- jira/
+    |-- preview.md            # previews for ALL publish batches, appended by batch ID bNNN
+    `-- result.md             # actual results/read-backs for ALL publish batches, appended by batch ID bNNN
 ```
 
-Stages are named by content, not `jira-idea-spec.md` or `jira-idea-create.md`. Revisions (`v002`, ...) and publish batches (`b002`, ...) are added beside history in the same workspace; never overwrite or rebuild earlier versions. A single publish batch may span multiple Stories; Tasks under different Story directories can each use `T01`. Save every clarification round, blocked or not-ready outcome, preview, and actual execution result truthfully; do not fabricate unreached stages or results. A material input revision marks affected downstream versions and old approvals in `README.md` as needing re-review (`需复核`), and old approvals cannot be reused for changed content. If the chosen location is not writable, report the exact failure and keep copyable Markdown in the reply instead of claiming files were saved. The same convention lives as an identical `references/workspace.md` inside each skill, so installing one skill alone remains self-contained. See the [中文审计版](docs/zh-CN/jira-workflow-audit.md#idea-工作区统一约定).
+Do not create per-round/per-revision directories (`01-intake/` … `07-task-publish/`, `vNNN/`, `bNNN/`), dated copies, additional `idea-context.md`, a separate `idea.md`, or duplicate synonymous files for one Idea. Revisions update the same file in place (`R1`, `R2`, …) with a short revision log; batch IDs `bNNN` form one sequence across Idea/Story/attachment/Task modes and batch sections are append-only. A batch may span multiple Stories; identical `T01` IDs in different Story files do not conflict. Save each clarification round, blocked or not-ready outcome, preview, and actual execution result truthfully; do not fabricate unreached stages or results. A material input revision marks affected downstream revisions and old approvals in `README.md` as needing re-review (`需复核`); old approvals cannot be replayed for changed content or scope. Existing Jira attachments are kept as immutable snapshots; the local `spec.md` remains the single working spec. If the chosen location is not writable, report the exact failure and keep copyable Markdown in the reply instead of claiming files were saved. The same convention lives as an identical `references/workspace.md` inside each skill, so installing one skill alone remains self-contained. See the [中文审计版](docs/zh-CN/jira-workflow-audit.md#idea-工作区统一约定).
 
 ## Fixed Markdown artifacts
 
 | Stage | Named handoff |
 | --- | --- |
-| Intake | `01-intake/vNNN/idea-context.md` |
-| Clear | `02-clear/vNNN/clarifications.md` and `02-clear/vNNN/idea-context.md` per round |
-| Align | `03-align/vNNN/idea-context.md` with the confirmed conclusion and alignment record |
-| Spec | `04-spec/vNNN/` containing `idea-context.md`, `idea.md`, `spec.md`, `stories.md` |
-| Create | `05-publish/bNNN/jira-write-preview.md` before approval; `jira-write-result.md` for the outcome and attachment read-back; Task batches use `07-task-publish/bNNN/` |
-| Story-to-Tasks | `06-tasks/<StoryKey or stable Story draft ID>/vNNN/tasks.md` with the five required description sections |
+| Intake | `clear.md` (initial problem, sources, scope, evidence, status, open items) |
+| Clear | `clear.md` (same file; stable `CL` IDs threading multiple sources and rounds) |
+| Align | `align.md` (current aligned target only, with `G` IDs, confirmation status, and `CL` references) |
+| Spec | `spec.md` (Spec Kit-inspired spec: prioritized independently testable Stories, Given/When/Then AC, edge cases, FR, key entities, SC, assumptions) and `stories.md` (delivery mapping and publish records) |
+| Create | `jira/preview.md` (exact preview plus approval state) and `jira/result.md` (actual submission scope and attachment read-back), both appended per `bNNN` batch across all modes |
+| Story-to-Tasks | `tasks/<StoryKey or stable Story draft ID>.md` per Story with the five required description sections |
 
-Borrowing the named-artifact convention from [GitHub Spec Kit](https://github.com/github/spec-kit/blob/main/docs/reference/agentic-sdd.md), each stage's templates ship with the skill. Every skill reads the latest saved upstream artifact and updates `README.md`; `jira-idea-spec` automatically saves all four files for a ready pack under `04-spec/vNNN/` and keeps earlier revisions. `jira-idea-create` includes only the full `spec.md` attachment in the same preview as the Idea batch, with target, version, filename, size, SHA-256, and add/reuse action; Idea-only registration requires no spec, and the other three files are never attached. Approval is required before uploading, and uploads are deduplicated by actual content and verified by read-back. No Spec Kit install is required; unreached stages are not fabricated and every delivery reports the workspace directory, `README.md`, and the stage files.
+The `spec.md` template follows the organization of [GitHub Spec Kit's spec template](https://github.com/github/spec-kit/blob/main/templates/spec-template.md) (pinned copy used for this revision: [commit 756d632](https://github.com/github/spec-kit/blob/756d63212987152564ed0a52ddfd7f8e9b504e09/templates/spec-template.md)), adapted into this project's own user-language template; no Spec Kit installation, branch, or extra workflow is required. Existing Story and spec AC IDs and mappings are preserved when FR/SC items are added. Every stage's templates ship with the skill. Every skill reads the latest single upstream file and updates `README.md`; `jira-idea-spec` automatically saves `spec.md` and `stories.md` in place for a ready pack and reports `spec.md` size and SHA-256. `jira-idea-create` includes only the full root `spec.md` attachment in the same preview as the Idea batch, with target, revision, filename, size, SHA-256, and add/reuse action; Idea-only registration requires no spec, and `clear.md`, `align.md`, and `stories.md` are never attached. Approval is required before uploading, and uploads are deduplicated by actual content SHA-256 and verified by read-back of the downloaded attachment.
 
 [See the Chinese audit for what to pass to the next stage](docs/zh-CN/jira-workflow-audit.md#阶段交接).
 
@@ -68,7 +72,7 @@ If your Codex client has the built-in [Skill Installer](https://github.com/opena
 $skill-installer Install only https://github.com/scccy/scccy-skills/tree/main/.agents/skills/jira-idea-intake
 ```
 
-Try `$jira-idea-intake Triage this Idea: "Make monthly reports easier to use."` Expected: a context block marked `NEEDS_CLARIFICATION` and a recommendation to run `$jira-idea-clear`.
+Try `$jira-idea-intake Triage this Idea: "Make monthly reports easier to use."` Expected: `clear.md` created in the workspace with `NEEDS_CLARIFICATION` and a recommendation to run `$jira-idea-clear`.
 
 ## Bundled upstream methods
 
