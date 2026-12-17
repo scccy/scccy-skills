@@ -1,6 +1,6 @@
 # Jira Idea Align 中文审计版
 
-运行以 [英文 SKILL.md](../../.agents/skills/jira-idea-align/SKILL.md) 为准。对照 Git blob `b0d047b43b3a`。这份文档仅供人工审计，不参与安装。
+运行以 [英文 SKILL.md](../../.agents/skills/jira-idea-align/SKILL.md) 为准。对照 Git blob `407ede1d9260`。这份文档仅供人工审计，不参与安装。
 
 ## 为什么在 clear 和 spec 之间对齐
 
@@ -21,14 +21,15 @@
 
 ## 固定产物
 
-更新同一份 [`idea-context.md`](../../.agents/skills/jira-idea-align/references/templates/idea-context.md) 的「对齐记录」，不另开一个 Align 文件。Clear 的清单可供审阅，但不是必需输入；已确认的答案应在 Context 里。
+在同一 Idea 工作区里把确认结论和「对齐记录」写入新的 `03-align/vNNN/idea-context.md`（模板见 [`idea-context.md`](../../.agents/skills/jira-idea-align/references/templates/idea-context.md)），不另开独立的 Align 文件，也不覆盖旧版本。更新顶层 `README.md` 的阶段、版本、相对链接和需复核项。Clear 的澄清记录可供审阅，但不是必需输入；已确认的答案应在 Context 里。没有工作区时先创建或定位并确认归属；标题或 Key 变化不重命名目录，旧式 Markdown 只能非破坏性导入。
 
 ## 离开条件
 
 - 有新的关键分歧：标 `NEEDS_CLARIFICATION`，带具体问题回 clear。
 - 没阻塞但需要确认：标 `READY_FOR_ALIGNMENT`，等待用户或已明确的审阅决定。用户没有回复不等于同意。
-- 明确对齐：在同一份 Idea Context 记录已对齐版本，标 `READY_FOR_SPEC`，只推荐 spec，不自动执行。
+- 明确对齐：在新版 `03-align/vNNN/idea-context.md` 记录已对齐版本，标 `READY_FOR_SPEC`，更新 `README.md`，只推荐 spec，不自动执行。
 - 对齐后范围又变了：刷新复述和待确认项，重新确认。该阶段不写 Jira、不替发消息、不改代码或配置。
+- 修订使上游内容实质变化时，在 `README.md` 标明受影响的下游版本和旧批准需复核；旧批准不能沿用到内容已变化的批次。
 
 ## 人工审计示例
 
@@ -38,3 +39,5 @@
 | 复述后有人提出导出应包含隐藏列，现有决定只允许可见列。 | 指出这不是措辞差异，会改变验收；返回 clear，不自动改口径。 |
 | 用户已确认新版本，并要求解释旧流程为何这样做。 | 有授权记录就用 why 说明依据，没有就标未核实；不额外导入一套插件。 |
 | 改动会牵连下游数据，但没有实测证据。 | 用 blast-radius 标出受影响面、待验证假设和建议证据；不运行测试、不宣布安全。 |
+| 用户用中文标题提出需求，之后又补充了 Jira Key，或把标题改了。 | 沿用同一个稳定工作区（`idea-id` 不变），在新版 `03-align/vNNN/idea-context.md` 保存结论并更新 `README.md` 的标题、Key、版本和链接；不新建或重命名目录。 |
+| 无写权限，或工作区目录不可用。 | 如实说明失败位置，保留可复制 Markdown，不声称已保存；不写 Jira。 |

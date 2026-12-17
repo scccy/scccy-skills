@@ -1,6 +1,9 @@
 # Jira Write Preview v1
 
 ## 批次
+- 工作区：〈Idea 工作区目录名〉
+- 批次：〈b001〉
+- 上游版本：〈本批次使用的 04-spec/vNNN 或 06-tasks/<Story>/vNNN 等〉
 - 模式：〈仅 Idea／Idea + Story／既有 Idea 仅补传规格附件／现有 Story 下的 Tasks〉
 - 目标 Jira 站点：〈已核实地址〉
 - 来源和现有目标：〈输入、Idea 或已核实 Story 链接〉

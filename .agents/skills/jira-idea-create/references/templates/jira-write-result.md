@@ -1,8 +1,12 @@
 # Jira Write Result v1
 
 ## 批次
+- 工作区：〈Idea 工作区目录名〉
+- 批次：〈b001〉
+- 上游版本：〈本批次使用的 04-spec/vNNN 或 06-tasks/<Story>/vNNN 等〉
 - 模式：〈与预览相同；未能确认时注明〉
 - 状态：〈VERIFIED / PARTIAL / UNVERIFIED / NOT_WRITTEN，选一〉
+- 实际提交范围：〈新建、复用、更新、跳过或未核实的对象与附件；未写入写无〉
 
 ## 事项读回
 | 草稿 ID | 操作 | Jira Key 和链接 | 读回结果／原因 |

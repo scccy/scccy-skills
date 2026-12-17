@@ -1,5 +1,10 @@
 # Jira Task Draft Pack v1
 
+- 工作区：〈Idea 工作区目录名；未保存时写不适用及原因〉
+- 版本：〈v001〉
+- 上游版本：〈04-spec/vNNN 或其他来源；无则写无〉
+- Story 目录：〈06-tasks/<StoryKey 或稳定 Story 草稿 ID>；未保存写不适用及原因〉
+
 ## Story
 - 标题和来源：〈内容〉
 - Jira Story：〈已核实的 Key 和链接，或未在 Jira 核实〉
