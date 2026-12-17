@@ -19,6 +19,17 @@ Already clear Ideas can still go from intake straight to spec; call align explic
 
 Each Task description has five required sections: problem and expected outcome, acceptance criteria, affected surfaces, behaviors that must not change, and test requirements with reproducible steps and evidence. The draft skill produces them and create checks them again before offering a write preview. This checks the Task description; it does not execute the acceptance tests. See the [中文审计版](docs/zh-CN/jira-workflow-audit.md#story-to-tasks拆出能独立验收的小块).
 
+## Fixed Markdown artifacts
+
+| Stage | Named handoff |
+| --- | --- |
+| Intake, Clear, Align | `idea-context.md` (updated in place in the handoff, not separate documents) |
+| Spec | `idea.md`, `spec.md`, `stories.md` and the carried-forward context in one Jira Draft Pack |
+| Create | `jira-write-preview.md` before approval; `jira-write-result.md` for the outcome |
+| Story-to-Tasks | `tasks.md` with the five required description sections |
+
+Borrowing the named-artifact convention from [GitHub Spec Kit](https://github.com/github/spec-kit/blob/main/docs/reference/agentic-sdd.md), each stage's templates ship with the skill. These names identify copyable Markdown, not automatic workspace writes. No Spec Kit install is required.
+
 ## Install in Codex
 
 From your project directory, with Node.js/npm:

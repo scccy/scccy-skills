@@ -4,12 +4,23 @@
 
 | 阶段 | 英文文件 / 对照 Git blob | 输出 |
 | --- | --- | --- |
-| intake | [SKILL.md](../../.agents/skills/jira-idea-intake/SKILL.md) / `501fba2b26cb` | Idea Context v1，推荐 clear 或直接 spec |
-| clear | [SKILL.md](../../.agents/skills/jira-idea-clear/SKILL.md) / `1d8e61b978d7` | 更新后的同一份上下文；还有阻塞就继续 clear |
-| align | [SKILL.md](../../.agents/skills/jira-idea-align/SKILL.md) / `f7f7ffe6cce3` | 复述并确认 Idea；有分歧退回 clear，确认后推荐 spec |
-| spec | [SKILL.md](../../.agents/skills/jira-idea-spec/SKILL.md) / `e948458fecb2` | Jira Draft Pack v1：Idea 正文、规格草稿、Story 草稿 |
-| create | [SKILL.md](../../.agents/skills/jira-idea-create/SKILL.md) / `89acff0fc9bd` | 先预览，用户确认后才写 Jira，写后回读 |
-| story-to-tasks | [SKILL.md](../../.agents/skills/jira-story-to-tasks/SKILL.md) / `c8c85d13db76` | Jira Task Draft Pack v1：验收切片、覆盖关系和依赖 |
+| intake | [SKILL.md](../../.agents/skills/jira-idea-intake/SKILL.md) / `4b5aa93b5947` | Idea Context v1，推荐 clear 或直接 spec |
+| clear | [SKILL.md](../../.agents/skills/jira-idea-clear/SKILL.md) / `ec7cac185177` | 更新后的同一份上下文；还有阻塞就继续 clear |
+| align | [SKILL.md](../../.agents/skills/jira-idea-align/SKILL.md) / `b0d047b43b3a` | 复述并确认 Idea；有分歧退回 clear，确认后推荐 spec |
+| spec | [SKILL.md](../../.agents/skills/jira-idea-spec/SKILL.md) / `52bc966e0341` | Jira Draft Pack v1：Idea 正文、规格草稿、Story 草稿 |
+| create | [SKILL.md](../../.agents/skills/jira-idea-create/SKILL.md) / `29b6a443d94b` | 先预览，用户确认后才写 Jira，写后回读 |
+| story-to-tasks | [SKILL.md](../../.agents/skills/jira-story-to-tasks/SKILL.md) / `d7aec11d16a6` | Jira Task Draft Pack v1：验收切片、覆盖关系和依赖 |
+
+## 固定产物与文件名
+
+| 阶段 | 产物 | 模板 |
+| --- | --- | --- |
+| Intake / Clear / Align | `idea-context.md`：同一份上下文，补澄清或对齐记录，不另起一份 | [共用版式](../../.agents/skills/jira-idea-intake/references/templates/idea-context.md) |
+| Spec | `idea.md`、`spec.md`、`stories.md`，连同原 Context 装进 `Jira Draft Pack v1` | [Idea](../../.agents/skills/jira-idea-spec/references/templates/idea.md) · [Spec](../../.agents/skills/jira-idea-spec/references/templates/spec.md) · [Story](../../.agents/skills/jira-idea-spec/references/templates/stories.md) |
+| Create | `jira-write-preview.md`、`jira-write-result.md`：预览和读回结果分开，阻塞只报结果 | [预览](../../.agents/skills/jira-idea-create/references/templates/jira-write-preview.md) · [结果](../../.agents/skills/jira-idea-create/references/templates/jira-write-result.md) |
+| Story-to-Tasks | `tasks.md`：Task 草稿包，保留五项必填 | [Tasks](../../.agents/skills/jira-story-to-tasks/references/templates/tasks.md) |
+
+章节和顺序固定；内容用用户的语言。不删空章节，不带占位符交付；按实际写无、待确认及原因，或在允许的小节写不适用及原因。规格 AC、Story AC 与 Task 可按 ID 回查。文件名标识可复制的 Markdown 产物，默认不落盘、不替用户执行下一步。单独安装某个 Skill 时，其模板随包可用。这里借鉴 [GitHub Spec Kit 的分产物做法](https://github.com/github/spec-kit/blob/main/docs/reference/agentic-sdd.md)，并未引入 Spec Kit 安装、额外阶段或 Jira 字段。
 
 ## Intake：只分流
 

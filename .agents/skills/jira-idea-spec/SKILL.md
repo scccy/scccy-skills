@@ -13,6 +13,8 @@ Read [Matt Pocock's original to-spec](references/upstream/to-spec/UPSTREAM.md). 
 
 ## Output: Jira Draft Pack v1
 
+Use [draft-pack.md](references/templates/draft-pack.md) and fill it from the bundled [idea-context.md](references/templates/idea-context.md), [idea.md](references/templates/idea.md), [spec.md](references/templates/spec.md), and [stories.md](references/templates/stories.md) templates. Keep the template's headings, order, IDs, and status tokens. Write field values in the user's language. Replace every `〈…〉` placeholder; retain empty sections with `无` (none), `待确认：<reason>` (unknown), or `不适用：<reason>` (not applicable) only as allowed below. Never invent facts or claim that a proposed check ran. Treat named artifacts as copyable Markdown handoffs, not workspace writes. Return the named sections `idea-context.md`, `idea.md`, `spec.md`, and `stories.md` in one pack. Keep stable, unique Story IDs and link every Story AC to the spec AC it covers. Report any uncovered criterion before claiming readiness; do not add fictional work. When returning only an unready context, use only `idea-context.md`.
+
 1. **Idea Context v1:** preserve the full input (Idea, Problem and outcome, Scope, Terminology and decisions, Evidence, Blockers, Status, and Recommended next skill).
 2. **Idea draft:** title and concise body (problem, outcome, scope, acceptance evidence, decisions, open nonblocking items, source if known).
 3. **Spec draft:** problem statement, agreed solution or behavior, boundaries, known dependencies, acceptance scenarios with expected results and verification methods, confirmed decisions, and non-goals. Distinguish proposed test methods from observed results. The spec is a planning document; don't assume it needs its own Jira work item.

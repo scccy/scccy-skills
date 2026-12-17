@@ -29,6 +29,8 @@ In Task mode, also search for duplicate Tasks associated with the verified Story
 
 ## 2. Preview and stop for approval
 
+Use [jira-write-preview.md](references/templates/jira-write-preview.md) for an actionable preview and [jira-write-result.md](references/templates/jira-write-result.md) for verified results, partial outcomes, or a blocked attempt. Keep the template's headings, order, IDs, and status tokens. Write field values in the user's language. Replace every `〈…〉` placeholder; retain empty sections with `无` (none), `待确认：<reason>` (unknown), or `不适用：<reason>` (not applicable) only as allowed below. Never invent facts or claim that a proposed check ran. Treat named artifacts as copyable Markdown handoffs, not workspace writes. A blocked or unreadable batch uses the result format with `NOT_WRITTEN`, not an actionable preview. Do not require literal filenames or Chinese headings in previously reviewed inputs; validate their substance. Preserve reviewed descriptions in the exact approved batch. If an inline spec is needed, distinguish the Idea body from the Spec, without copying the rest of the pack into Jira.
+
 Preview the exact intended batch before any writes:
 
 - Mode: Idea only, Idea plus reviewed Stories, or Tasks for an existing Story.

@@ -17,6 +17,8 @@ If the answer requires evidence rather than an opinion, give one investigation p
 
 ## Output and stop
 
+Use [the fixed idea-context.md template](references/templates/idea-context.md). Keep the template's headings, order, IDs, and status tokens. Write field values in the user's language. Replace every `〈…〉` placeholder; retain empty sections with `无` (none), `待确认：<reason>` (unknown), or `不适用：<reason>` (not applicable) only as allowed below. Never invent facts or claim that a proposed check ran. Treat named artifacts as copyable Markdown handoffs, not workspace writes. Update the same artifact; retain any prior alignment record, but do not infer fresh approval. Put the one question or investigation in 待确认事项.
+
 Return an updated **Idea Context v1** with these fields: Idea, Problem and outcome, Scope, Terminology and decisions, Evidence, Blockers, Status, and Recommended next skill. Retain confirmed answers and use “None” only when there are no scope, outcome, or acceptance blockers.
 
 - With blockers, keep `NEEDS_CLARIFICATION` and recommend continuing `$jira-idea-clear`.

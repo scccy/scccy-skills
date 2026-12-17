@@ -20,6 +20,8 @@ Read [Matt Pocock's original to-tickets](references/upstream/to-tickets/UPSTREAM
 
 ## Output: Jira Task Draft Pack v1
 
+Use [the fixed tasks.md template](references/templates/tasks.md). Keep the template's headings, order, IDs, and status tokens. Write field values in the user's language. Replace every `〈…〉` placeholder; retain empty sections with `无` (none), `待确认：<reason>` (unknown), or `不适用：<reason>` (not applicable) only as allowed below. Never invent facts or claim that a proposed check ran. Treat named artifacts as copyable Markdown handoffs, not workspace writes. Repeat the Task block only for real slices, keeping the five published Description sections and stable Task AC mapping. Put blocking gaps in the draft and do not treat a filler value as a valid required section.
+
 - **Story:** title, verified Jira key and link if known, or “Not verified in Jira”; source reference and Story acceptance criteria.
 - **Task drafts:** stable ID, title, mapped Story acceptance criteria, and **Blocked by** with draft IDs or confirmed external issue keys (or “None”). Each Task description must contain the five sections below in order; translate the section headings into the user's language.
 - **Coverage and order:** map criteria to Task IDs; show outstanding gaps, prerequisites, and independent slices.

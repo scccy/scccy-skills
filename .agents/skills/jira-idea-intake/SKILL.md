@@ -24,6 +24,8 @@ Keep terminology suggestions distinct from confirmed requirements. If choosing a
 
 ## Output and stop
 
+Use [the fixed idea-context.md template](references/templates/idea-context.md). Keep the template's headings, order, IDs, and status tokens. Write field values in the user's language. Replace every `〈…〉` placeholder; retain empty sections with `无` (none), `待确认：<reason>` (unknown), or `不适用：<reason>` (not applicable) only as allowed below. Never invent facts or claim that a proposed check ran. Treat named artifacts as copyable Markdown handoffs, not workspace writes. Set 对齐状态 to 未进行 if alignment has not been done.
+
 Return one reusable Markdown block headed **Idea Context v1**:
 
 - **Idea:** title and optional source reference.

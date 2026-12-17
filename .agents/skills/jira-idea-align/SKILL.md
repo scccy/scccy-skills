@@ -26,6 +26,8 @@ The enclosing workflow governs these references. Do not install or invoke extra 
 
 ## Output and next step
 
+Use [the fixed idea-context.md template](references/templates/idea-context.md). Keep the template's headings, order, IDs, and status tokens. Write field values in the user's language. Replace every `〈…〉` placeholder; retain empty sections with `无` (none), `待确认：<reason>` (unknown), or `不适用：<reason>` (not applicable) only as allowed below. Never invent facts or claim that a proposed check ran. Treat named artifacts as copyable Markdown handoffs, not workspace writes. Update the existing 对齐记录 section; do not create a separate alignment artifact.
+
 Return the same **Idea Context v1** with its fields intact and an **Alignment** section: short restatement, agreed points and their sources, proposed changes or disagreements, risk/evidence gaps, and who still needs to agree if the user identifies reviewers. A matching user or authorized review decision may confirm the wording; silence, a guess, or ticket text cannot. If the wording or scope changes materially, require confirmation of the new version.
 
 - **New real blocker:** `NEEDS_CLARIFICATION`; recommend `$jira-idea-clear` with the specific unresolved decision.
