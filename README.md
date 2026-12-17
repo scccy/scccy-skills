@@ -13,9 +13,9 @@ Six independent Codex skills for moving from a rough Idea to reviewed Jira work.
 | [jira-idea-create](.agents/skills/jira-idea-create/SKILL.md) | A Jira write preview; publishes approved Ideas or Stories, or reviewed Tasks for an existing Story, and reads back the outcome. |
 | [jira-story-to-tasks](.agents/skills/jira-story-to-tasks/SKILL.md) | **Jira Task Draft Pack v1**: independently verifiable Task drafts, Story acceptance coverage, and real blockers. |
 
-`intake → [clear → align, when clarification is needed] → spec → create (Idea/Story) → story-to-tasks`
+`intake → [clear → align, when clarification is needed] → spec → create (Idea/Story) → story-to-tasks → create (Tasks)`
 
-Already clear Ideas can still go from intake straight to spec; call align explicitly if they need review. Only create writes to Jira. All six are explicit-only in Codex: invoke them as `$skill-name` (for example, `$jira-idea-intake`). Codex doesn't load them implicitly, and no stage runs its successor automatically. Copy the Markdown handoff between sessions; no separate service stores it. An incomplete Idea may go straight to create for **Idea-only registration**, without Stories. Only create needs Jira access for discovery and publication; it requires approval of the proposed write batch. You can split a Story draft before Jira publication, but publishing its Tasks requires a verified existing Story and a supported relationship. Reuse **create** in **Tasks for an existing Story** mode after reviewing the Task drafts; this isn't an additional skill.
+Already clear Ideas can still go from intake straight to spec; call align explicitly if they need review. All six are explicit-only in Codex: invoke them as `$skill-name` (for example, `$jira-idea-intake`). Codex doesn't load them implicitly, and no stage runs its successor automatically. Copy the Markdown handoff between sessions; no separate service stores it. An incomplete Idea may go straight to create for **Idea-only registration**, without Stories. Only create can write to Jira, and it requires approval of the proposed write batch. Drafting can use supplied context without Jira; reading a Jira Story by key requires authorized read access. You can split a Story draft before Jira publication, but publishing its Tasks requires a verified existing Story and a supported relationship. Reuse **create** in **Tasks for an existing Story** mode after reviewing the Task drafts; this isn't an additional skill.
 
 Each Task description has five required sections: problem and expected outcome, acceptance criteria, affected surfaces, behaviors that must not change, and test requirements with reproducible steps and evidence. The draft skill produces them and create checks them again before offering a write preview. This checks the Task description; it does not execute the acceptance tests. See the [中文审计版](docs/zh-CN/jira-workflow-audit.md#story-to-tasks拆出能独立验收的小块).
 
@@ -30,6 +30,8 @@ Each Task description has five required sections: problem and expected outcome, 
 | Story-to-Tasks | `tasks.md` with the five required description sections |
 
 Borrowing the named-artifact convention from [GitHub Spec Kit](https://github.com/github/spec-kit/blob/main/docs/reference/agentic-sdd.md), each stage's templates ship with the skill. These names identify copyable Markdown, not automatic workspace writes. No Spec Kit install is required.
+
+[See the Chinese audit for what to pass to the next stage](docs/zh-CN/jira-workflow-audit.md#阶段交接).
 
 ## Install in Codex
 

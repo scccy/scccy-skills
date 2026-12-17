@@ -1,6 +1,6 @@
 # Jira Idea Align 中文审计版
 
-运行以 [英文 SKILL.md](../../.agents/skills/jira-idea-align/SKILL.md) 为准。对照 Git blob `f7f7ffe6cce3`。这份文档仅供人工审计，不参与安装。
+运行以 [英文 SKILL.md](../../.agents/skills/jira-idea-align/SKILL.md) 为准。对照 Git blob `b0d047b43b3a`。这份文档仅供人工审计，不参与安装。
 
 ## 为什么在 clear 和 spec 之间对齐
 
@@ -18,6 +18,10 @@
 | blast-radius | 只有高影响变更才列受影响范围、关键安全假设，以及还缺什么证据；不声称已实测。 |
 
 八份原文按固定版本[随包附带](../../.agents/skills/jira-idea-align/references/upstream/PROVENANCE.md)，按上述条件读取，不默认逐个跑，不单独装 pstack。
+
+## 固定产物
+
+更新同一份 [`idea-context.md`](../../.agents/skills/jira-idea-align/references/templates/idea-context.md) 的「对齐记录」，不另开一个 Align 文件。Clear 的清单可供审阅，但不是必需输入；已确认的答案应在 Context 里。
 
 ## 离开条件
 

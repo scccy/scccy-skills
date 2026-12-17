@@ -23,6 +23,17 @@
 
 章节和顺序固定；内容用用户的语言。不删空章节，不带占位符交付；按实际写无、待确认及原因，或在允许的小节写不适用及原因。规格 AC、Story AC 与 Task 可按 ID 回查。文件名标识可复制的 Markdown 产物，默认不落盘、不替用户执行下一步。单独安装某个 Skill 时，其模板随包可用。这里借鉴 [GitHub Spec Kit 的分产物做法](https://github.com/github/spec-kit/blob/main/docs/reference/agentic-sdd.md)，并未引入 Spec Kit 安装、额外阶段或 Jira 字段。
 
+## 阶段交接
+
+| 下一步 | 交给它什么 | 不当作授权或证据 |
+| --- | --- | --- |
+| Clear / Align / Spec | 最新的 `idea-context.md`；Clear 的清单只供审阅 | 空清单或旧的对齐记录不等于已确认 |
+| Create：Idea + Story | 审阅过的 `Jira Draft Pack v1` | 草稿就绪不等于批准写 Jira |
+| Story-to-Tasks | 一条审阅过的 Story 草稿，或已核实的 Jira Story | 草稿编号不是 Jira Key |
+| Create：Tasks | 审阅过的 `tasks.md` 和已核实的 Jira Story | 验收步骤不是已通过的验收结果 |
+
+手动调用以每个 Skill 的 `agents/openai.yaml` 为准，检查 `policy.allow_implicit_invocation: false`；上表的 Git 指纹只核对 `SKILL.md`，不能替代对加载设置的核对。
+
 ## Intake：只分流
 
 沿用用户的语言，读取明确给出的材料。检查谁遇到什么问题、目标变化、范围、验收证据，以及会改变它们的未决事项；不要把建议做法当成已经确认的要求，也不要把不影响验收的实现细节当成阻塞。
@@ -82,3 +93,7 @@ Clear 另外交付固定的澄清清单，扫描目标、范围、术语与数�
 | Story 还有待核实的验收口径，或只有草稿没有可验证 Jira Story 编号。 | 口径不清则退回澄清；只有草稿时可先拆 Task 草稿，但 create 不发布。 | 凭空给 Story 编号、建孤立 Task，或用 Parent 假装关联成功。 |
 | 已确认两个 Task，第二个依赖第一个；第一个 Jira 调用结果不明。 | 先回读第一个及其 Story 关系，暂停第二个。 | 盲重试或无视依赖继续发布。 |
 | 已审阅的 Task 缺「不能修改的功能」，或测试只写「通过测试」。 | 草稿需澄清；直接交给 create 也应指出 Task 编号和缺项，不预览、不写入。 | 把空白当不适用，捏造测试结果，或继续建票。 |
+
+### 单条验收的追踪示例
+
+以「导出当前筛选结果」为例：Clear 用 `CL01` 确认是否包含隐藏列，把答案「只导出可见列」写回 Context；Align 请用户明确确认；Spec 在 `AC01` 写预期结果，Story 用 `S01-AC01` 指回 `AC01`；Task 用 `T01-AC01` 指回 `S01-AC01`，写明如何用含隐藏列的样例复跑并保留导出的 CSV。若隐藏列口径仍待定，停在 Clear，不能拿猜测生成已就绪的下游草稿。这是虚构的交接示例，不是 Jira 写入或产品验收记录。
