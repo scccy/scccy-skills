@@ -1,11 +1,11 @@
 ---
 name: jenkins-gitee-deploy
-description: 接入、核查或维护 Amila 前后端应用的 Gitee 企业 WebHook、Jenkins 路由和下游 Job，按明确授权执行离线镜像构建、Nexus 推送、单服务发布、验收与回滚。适用于新仓库接入和已有 Job 原地更新。纯规范设计与静态审查使用 amila-dev-manual，不适用于 Gitee Go。
+description: 接入、核查或维护 Amila 前后端应用的 Gitee 企业 WebHook、Jenkins 路由和下游 Job，按明确授权执行离线镜像构建、Nexus 推送、单服务发布、验收与回滚。适用于新仓库接入和已有 Job 原地更新。纯规范设计与静态审查使用 project-dev-manual，不适用于 Gitee Go。
 ---
 
 # amila 通用镜像构建与发布
 
-按技能名定位 `amila-dev-manual`，从其目录读取 `references/amila-dev-manual.md`（同级安装时为 `../amila-dev-manual/references/amila-dev-manual.md`）。单独安装时可按本技能四份指南核对。若缺少决定执行安全的规范或现场信息，列出缺口并暂停相关操作。
+按技能名定位 `project-dev-manual`，从其目录读取 `references/project-dev-manual.md`（同级安装时为 `../project-dev-manual/references/project-dev-manual.md`）。单独安装时可按本技能四份指南核对。若缺少决定执行安全的规范或现场信息，列出缺口并暂停相关操作。
 
 **技能匹配不授予执行权限。** 咨询、设计、审查或编辑技能时仅检查已有材料，不构建、不推送、不改配置、不触发 Job、不部署。执行任务先在授权范围内只读核对实际配置，列明与目标规范的差异和影响。建改 Job、构建、推送 main 或镜像、切换服务、回滚和退役分别核对本次授权，明确仓库、服务、环境和预期连带动作。推送 main 可能自动发布，授权未覆盖该后果时停止。缺少真实 Push 证据时不得报告自动发布已验通。
 

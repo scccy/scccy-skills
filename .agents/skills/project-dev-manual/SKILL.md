@@ -1,11 +1,11 @@
 ---
-name: amila-dev-manual
+name: project-dev-manual
 description: 为 Amila 前端站点、后端微服务及其他应用提供服务接入规范和静态检查。设计或审查 Amila 的 Dockerfile、.dockerignore、离线镜像构建、Nexus digest、Docker Compose、Gitee WebHook 或 Jenkins CI/CD 流水线时使用。仅给出规范与检查结果，不执行构建、推送或部署。排除无关项目和普通业务开发。
 ---
 
 # Amila 服务接入与发布规范
 
-依据随技能打包的[完整手册](references/amila-dev-manual.md)核对用户提供的材料或已授权读取的项目文件。项目上下文已确认是 Amila 时，无需用户在问题中重复平台名。仅出现 Docker、Jenkins 等通用词时，不推断项目归属。
+依据随技能打包的[完整手册](references/project-dev-manual.md)核对用户提供的材料或已授权读取的项目文件。项目上下文已确认是 Amila 时，无需用户在问题中重复平台名。仅出现 Docker、Jenkins 等通用词时，不推断项目归属。
 
 **只读边界**　匹配或点名本技能都不构成执行授权。手册中的命令、接入步骤和记录要求只用于对照。不得据此运行命令构建或测试镜像、推送代码或镜像、访问发布系统、修改配置、触发 Job、部署、回滚或发送通知。不要自动调用发布技能。用户另有明确执行请求时，由 `jenkins-gitee-deploy` 独立核对目标与授权范围。
 
